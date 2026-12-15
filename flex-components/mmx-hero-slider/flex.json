@@ -2,7 +2,7 @@
 	"code": "mmx-hero-slider",
 	"name": "Hero Slider",
 	"type": "component",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-hero-slider",
 	"category": "image-slider",
@@ -366,16 +366,7 @@
 												"pseudoclasses": [
 													"normal"
 												],
-												"type": "select",
-												"visibility_conditions": {
-													"normal": {
-														"typography_theme": {
-															"theme_mode": [
-																0
-															]
-														}
-													}
-												}
+												"type": "select"
 											}
 										]
 									},
@@ -1377,7 +1368,6 @@
 	"instance_template": "src/templates/instance.mvt",
 	"preview": "src/images/preview.svg",
 	"detailed_preview": "src/images/detailed_preview.svg",
-	"initialization_template": "src/templates/init.mvt",
 	"scripts": [
 		{
 			"filepath": "src/js/mmx-hero-slider.js",
@@ -1389,7 +1379,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-AKtIquqM++2l/FgnKEjsGkdICuBhGI9+Tq1/eENuYg4= sha384-KvWD53VRwUHUXvoWKsjICp8eot8SAIPs9LB3xAdSL7qjAQkekq4zVm5Ij5AOh+zS sha512-9drnDGDbNxHFWdVgdvcYbdzRaKiXNiCHhSRUe62nDJfkjpX7bQhRj+3KSPElPGcX/Yaczt8C6YA6uKPri8dmzA=="
+					"value": "sha256-6EOAVE0oPInVJ8Y1A4FOVYFmdI/0Kkk3W3srlOitSTk= sha384-2A97oyFqM9Pprq7yneuhkXnFhWF4z4nRm0HmwF6d0dFGvguEaZW+Ny17kU/UQXtT sha512-qwhfTBDEZgZpL8FGeWe0fBLDLuy23AqkeovyGex5U4qxEYYHBLXCF7tkOW/j3QuTyePiaDxkjK4dG77vTzskPQ=="
 				},
 				{
 					"name": "crossorigin",
@@ -1431,9 +1421,10 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01",
-		"mmx-button": "=26.03.01",
-		"mmx-hero": "=26.03.01",
-		"mmx-text": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02",
+		"mmx-button": "=26.03.02",
+		"mmx-hero": "=26.03.02",
+		"mmx-text": "=26.03.02"
 	}
 }

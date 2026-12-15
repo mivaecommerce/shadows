@@ -3,11 +3,11 @@
 	<UIModuleCode>cssui</UIModuleCode>
 	<RegisterStoreFramework />
 	<Title>Shadows ReadyTheme</Title>
-	<Version>26.03.01</Version>
-	<MinimumMerchantVersion>26.03.01</MinimumMerchantVersion>
+	<Version>26.03.02</Version>
+	<MinimumMerchantVersion>26.03.02</MinimumMerchantVersion>
 	<MinimumMivaScriptVersion>5.52</MinimumMivaScriptVersion>
-	<Description>Shadows ReadyTheme v26.03.01
-</Description>
+	<Description>Shadows ReadyTheme v26.03.02
+	</Description>
 	<Preview_URL />
 	<Preview_Image>shadows-logo.png</Preview_Image>
 	<Provider>Miva, Inc.</Provider>
@@ -3473,7 +3473,7 @@
 				gap: 1rem;
 				grid-template-columns: repeat(2, auto);
 				}
-</Template>
+			</Template>
 			<Notes>#Set_Current_Time#</Notes>
 		</CSSResource_Add>
 		<CSSResource_Delete code="mmx-customizations" />
@@ -3551,7 +3551,7 @@ mmx-featured-product::part(button__inner) {
 
 (mivaJS => {
 	mivaJS.ReadyTheme = theme_path.split('/').reverse()[1];
-	mivaJS.ReadyThemeVersion = '26.03.01';
+	mivaJS.ReadyThemeVersion = '26.03.02';
 	mivaJS.Store_Code = '&mvtj:global:store:code;';
 	mivaJS.Product_Code = '&mvtj:product:code;';
 	mivaJS.Category_Code = '&mvtj:category:code;';
@@ -8410,8 +8410,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 			<Name>/%STORE_BASEHREF%/%BRANCH_TMPLDIR%/themes/%STORE_ID%/shadows/theme.js</Name>
 		</File>
 		<File>
-			<Name>
-				/%STORE_BASEHREF%/%BRANCH_TMPLDIR%/themes/%STORE_ID%/shadows/ui/css/ReadyThemeIcons.woff</Name>
+			<Name>/%STORE_BASEHREF%/%BRANCH_TMPLDIR%/themes/%STORE_ID%/shadows/ui/css/ReadyThemeIcons.woff</Name>
 		</File>
 	</ExternalFiles>
 </SKINFile>

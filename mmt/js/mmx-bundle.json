@@ -1,0 +1,21 @@
+{
+    "code": "mmx-bundle",
+    "type": "Z",
+    "is_global": false,
+    "active": true,
+    "attributes": [
+        {
+            "name": "type",
+            "value": "text/javascript"
+        },
+        {
+            "name": "integrity",
+            "value": "sha256-elDNB2wIIkjWo1hAjUlphdvSIkYsCFpWNG4upiTFCxU= sha384-6/Nr/EUKE3FRXXMN649BH10uxJE3MDdTmunh6vUJigMEuyPORd9kPaROVvyRnPZK sha512-+9QKO8vOrklGR6oK9LvzbliFP4EhafJ+/Knr3JWdOsmILcPMHkjzACufesXokqfxR9q5RgBuA2TDB3Mf6zFcEQ=="
+        },
+        {
+            "name": "crossorigin",
+            "value": "anonymous"
+        }
+    ],
+    "linked_pages": []
+}

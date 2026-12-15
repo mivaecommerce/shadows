@@ -1,0 +1,6 @@
+<mvt:item name="head" param="css:mmx-bundle-light" />
+<mvt:item name="head" param="css:mm-theme-styles" />
+<mvt:item name="head" param="css:mmx-customizations" />
+<mvt:item name="head" param="css:mmx-bundle" />
+
+<mvt:item name="head" param="js:mmx-bundle" />

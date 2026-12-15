@@ -19,12 +19,15 @@
 <mvt:if expr="ISNULL l.settings:instance:layout:content_width:value">
 	<mvt:assign name="l.settings:instance:image_share" value="50" />
 <mvt:else>
-	<mvt:if expr="l.settings:instance:layout:content_width:value LT 0">
-		<mvt:assign name="l.settings:instance:layout:content_width:value" value="0" />
-	<mvt:elseif expr="l.settings:instance:layout:content_width:value GT 100">
-		<mvt:assign name="l.settings:instance:layout:content_width:value" value="100" />
+	<mvt:assign name="l.content_width" value="l.settings:instance:layout:content_width:value" />
+	<mvt:if expr="l.content_width LT 0">
+		<mvt:assign name="l.content_width" value="0" />
+		<mvt:assign name="l.instance_data:layout:content_width:value" value="0" />
+	<mvt:elseif expr="l.content_width GT 100">
+		<mvt:assign name="l.content_width" value="100" />
+		<mvt:assign name="l.instance_data:layout:content_width:value" value="100" />
 	</mvt:if>
-	<mvt:assign name="l.settings:instance:image_share" value="100 - l.settings:instance:layout:content_width:value" />
+	<mvt:assign name="l.settings:instance:image_share" value="100 - l.content_width" />
 </mvt:if>
 
 <mvt:comment>Render Component</mvt:comment>
@@ -38,7 +41,12 @@
 >
 	<mvt:comment>Init Script</mvt:comment>
 	<script type="application/json">
-		<mvt:eval expr="miva_json_encode( l.settings:instance, '')" />
+		&mvt:instance:json;
+	</script>
+
+	<mvt:comment>Server Data</mvt:comment>
+	<script type="application/json">
+		<mvt:eval expr="miva_json_encode( l.instance_data, '' )" />
 	</script>
 
 	<mvt:comment>Slotted Image</mvt:comment>

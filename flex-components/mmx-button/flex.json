@@ -2,7 +2,7 @@
 	"code": "mmx-button",
 	"name": "MMX Button",
 	"type": "library",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-button",
 	"scripts": [
@@ -16,7 +16,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-8kTV58GPmqR5o++ZeNrJSp+JkTrLtrdCxX9r2rj2+4o= sha384-BXeO8DKt4HMNQmAenpAS+uLttFkGfNnA5VuEt6hxotFHJdV+aADz7F6Kd2fuuZ9V sha512-uEkxFNf47beCccMpN0w7hZ2MwrFkI5A0T74tZXhwtlxbCv/Lp4EPf8/IDObURrLIYx9weBxEThbBvIT1Xygw/g=="
+					"value": "sha256-PQIxXxtOKCOlrHYHQdxAIfnhR3/YWZboEQoWKyJvVUw= sha384-K49KaqOsIET8gMGCNic5sK8L2m9AtH0W3yBihh2wzzU/mbL2vwH9WjP5BBU+Hmul sha512-SczIHU+gXtW/2QOLeY7VRKBCB28voPDteQzVafpq/5avd6Do9dIbaI8pMy/6LeMNR5A8e/uWSH6U3uZDXlC6bg=="
 				},
 				{
 					"name": "crossorigin",
@@ -58,6 +58,7 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02"
 	}
 }

@@ -1,7 +1,7 @@
 /**
  * MMX / PRODUCT LIST
  */
-class MMX_ProductList extends MMX_Element {
+window.MMX_ProductList ??= class MMX_ProductList extends MMX_Element {
 
 	static get props() {
 		return {
@@ -76,12 +76,10 @@ class MMX_ProductList extends MMX_Element {
 				default: 'arrows'
 			},
 			'pagination-previous-text': {
-				allowAny: true,
-				default: 'Previous'
+				allowAny: true
 			},
 			'pagination-next-text': {
-				allowAny: true,
-				default: 'Next'
+				allowAny: true
 			},
 			'sort-by': {
 				allowAny: true,
@@ -165,8 +163,7 @@ class MMX_ProductList extends MMX_Element {
 				allowAny: true
 			},
 			'facets-title': {
-				allowAny: true,
-				default: 'Filters'
+				allowAny: true
 			},
 			'facets-title-theme': {
 				allowAny: true,
@@ -273,12 +270,10 @@ class MMX_ProductList extends MMX_Element {
 				default: 8
 			},
 			'show-more-text': {
-				allowAny: true,
-				default: 'Show More'
+				allowAny: true
 			},
 			'show-less-text': {
-				allowAny: true,
-				default: 'Show Less'
+				allowAny: true
 			},
 			'hide-facets-on-desktop': {
 				isBoolean: true,
@@ -295,7 +290,7 @@ class MMX_ProductList extends MMX_Element {
 		};
 	}
 
-	styleResourceCodes = ['mmx-base', 'mmx-text', 'mmx-accordion', 'mmx-forms', 'mmx-product-list'];
+	styleResourceCodes = ['mmx-base', 'mmx-forms', 'mmx-accordion', 'mmx-text', 'mmx-product-list'];
 	renderUniquely = true;
 	lifecycleReady = false;
 
@@ -403,7 +398,7 @@ class MMX_ProductList extends MMX_Element {
 			'data-per-page': this.data?.list?.per_page?.default?.value,
 			'data-submit-method': this.data?.advanced?.submit_method?.value,
 			'data-show-facets': this.data?.list?.facets?.settings?.enabled ?? false,
-			'data-show-facet-value-counts': this.data?.list?.facets?.show_value_counts?.value,
+			'data-show-facet-value-counts': MMX.isTruthy(this.data?.list?.facets?.show_value_counts?.value),
 			'data-show-rating-facets': this.data?.list?.facets?.rating_facets?.settings?.enabled ?? false,
 			'data-rating-facet-suffix': this.data?.list?.facets?.rating_facets?.suffix?.value,
 			'data-rating-facet-icon-set': this.data?.list?.facets?.rating_facets?.icon?.value,
@@ -435,9 +430,9 @@ class MMX_ProductList extends MMX_Element {
 			'data-expanded-facets': this.data?.list?.facets?.expanded_facets?.value,
 			'data-expanded-facet-count': this.data?.list?.facets?.expanded_facet_count?.value,
 			'data-show-details': this.data?.list?.details?.settings?.enabled ?? false,
-			'data-show-detail-products': this.data?.list?.details?.show_total_products?.value,
+			'data-show-detail-products': MMX.isTruthy(this.data?.list?.details?.show_total_products?.value),
 			'data-show-detail-page': this.data?.list?.details?.show_current_page?.value,
-			'data-show-detail-search': this.data?.list?.details?.show_search_term?.value,
+			'data-show-detail-search': MMX.isTruthy(this.data?.list?.details?.show_search_term?.value),
 			'data-product-show-image': this.data?.card?.image?.settings?.enabled ?? false,
 			'data-product-image-type': this.data?.card?.image?.type?.value,
 			'data-product-image-dimensions': this.data?.card?.image?.dimensions?.value,
@@ -446,9 +441,9 @@ class MMX_ProductList extends MMX_Element {
 			'data-param-prefix': this.data?.advanced?.param_prefix?.value,
 			'data-empty-results-message': this.data?.advanced?.empty_results_message?.value,
 			'data-empty-results-message-source': this.data?.advanced?.empty_results_message?.source,
-			'data-show-empty-results': this.data?.advanced?.show_empty_results?.value,
+			'data-show-empty-results': MMX.isTruthy(this.data?.advanced?.show_empty_results?.value),
 			'data-show-category-tree': this.data?.list?.facets?.show_category_tree?.value,
-			'data-display-show-more-links': this.data?.list?.facets?.display_show_more_links?.value,
+			'data-display-show-more-links': MMX.isTruthy(this.data?.list?.facets?.display_show_more_links?.value),
 			'data-show-more-threshold': this.data?.list?.facets?.show_more_threshold?.value,
 			'data-show-more-text': this.data?.list?.facets?.show_more_text?.value,
 			'data-show-less-text': this.data?.list?.facets?.show_less_text?.value,
@@ -2807,7 +2802,7 @@ class MMX_ProductList extends MMX_Element {
 			return {};
 		}
 	}
-}
+};
 
 if (!customElements.get('mmx-product-list')) {
 	customElements.define('mmx-product-list', MMX_ProductList);

@@ -248,6 +248,12 @@ a[target="_blank"]::after {
 	gap: 0 var(--mmx-spacing-s);
 }
 
+[part~="search-result-name"],
+[part~="search-result-code"],
+[part~="search-result-sku"] {
+	overflow-wrap: anywhere;
+}
+
 .mmx-quick-order__search-result-image {
 	width: 100%;
 	height: auto;

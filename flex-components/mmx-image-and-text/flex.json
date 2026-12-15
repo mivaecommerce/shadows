@@ -2,11 +2,11 @@
 	"code": "mmx-image-and-text",
 	"name": "Image and Text",
 	"type": "component",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-image-and-text",
 	"category": "image-text",
-	"output_minimal_json": false,
+	"output_minimal_json": true,
 	"description": "## Image and Text\nA content block that pairs an image with a text section to its left or right, making it easy to highlight product features, brand stories, or promotional messages with a visually appealing layout.",
 	"preview_component_selector": "[data-page-code=\"%page_code%\"][data-flex-component=\"%component_code%\"][data-flex-item=\"%element_code%\"]",
 	"sample_data_types": "",
@@ -357,16 +357,7 @@
 								"pseudoclasses": [
 									"normal"
 								],
-								"type": "select",
-								"visibility_conditions": {
-									"normal": {
-										"typography_theme": {
-											"theme_mode": [
-												0
-											]
-										}
-									}
-								}
+								"type": "select"
 							}
 						]
 					},
@@ -979,7 +970,6 @@
 	"instance_template": "src/templates/instance.mvt",
 	"preview": "src/images/preview.svg",
 	"detailed_preview": "src/images/detailed_preview.svg",
-	"initialization_template": "src/templates/init.mvt",
 	"scripts": [
 		{
 			"filepath": "src/js/mmx-image-and-text.js",
@@ -991,7 +981,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-aQJImmkTDKwucu+mUpGdEqC7wC0ODo/E0MQy73zuTYI= sha384-JhwDwe/s+SOE1lP+3AexBh4m1RrYReRmkt3GPqbKleaQwxrgiKxDRNwwuTuy/UxH sha512-1PGCSGRZ+weYpJT7Pogrf8oJVp/txIUTes6uYYbGurWe+XAlETIod5fZoI6b0xNydcRmYRiQB3WLrutBSBl3tg=="
+					"value": "sha256-txrPE5XZG3INuZXlG5MVt2KrznQQ0qWNUPZXm1bxf5M= sha384-kOpp2Lgjf4+k30fjmTwoiBys+pFsXA2G25BVNokxdNZTqgh2itN/c6GJ3oYrg01l sha512-N0Zl1pplIzT/xeXt7CMKTASNRCqBzCNNgC4aGlO8ZY4nCpdWmFA18NBCHfn5Pmyh59rIbcTh/zQeQgxX6b0WDg=="
 				},
 				{
 					"name": "crossorigin",
@@ -1001,9 +991,10 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01",
-		"mmx-button": "=26.03.01",
-		"mmx-hero": "=26.03.01",
-		"mmx-text": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02",
+		"mmx-button": "=26.03.02",
+		"mmx-hero": "=26.03.02",
+		"mmx-text": "=26.03.02"
 	}
 }

@@ -1,7 +1,7 @@
 /**
  * MMX / CATEGORY CAROUSEL
  */
-class MMX_CategoryCarousel extends MMX_Element {
+window.MMX_CategoryCarousel ??= class MMX_CategoryCarousel extends MMX_Element {
 
 	static get props() {
 		let props = MMX.assign(MMX_CategoryCarousel.carouselProps, MMX_HeroSlider.props);
@@ -350,6 +350,7 @@ class MMX_CategoryCarousel extends MMX_Element {
 		let tabletSource = '';
 		let mainSrcset = '';
 
+		child.image ??= {};
 		child.image.url = this.getPropValue('fallback-image');
 
 		const sizes = this.getSlideImageSizesAttribute();
@@ -429,7 +430,7 @@ class MMX_CategoryCarousel extends MMX_Element {
 		const [mobile, tablet, desktop] = MMX.splitString(this.getPropValue('per-page'), { separator: ',', trim: true })
 			.map(perPage => MMX.coerceNumber(perPage, 1) || 1);
 
-		return `auto, (max-width: 39.999em) calc(100vw / ${mobile}), (max-width: 59.999em) calc(100vw / ${tablet ?? mobile}), calc(100vw / ${desktop ?? tablet ?? mobile})`;
+		return `(max-width: 39.999em) calc(100vw / ${mobile}), (max-width: 59.999em) calc(100vw / ${tablet ?? mobile}), calc(100vw / ${desktop ?? tablet ?? mobile})`;
 	}
 
 	slider() {
@@ -439,7 +440,7 @@ class MMX_CategoryCarousel extends MMX_Element {
 	revealElement(element) {
 		this.slider()?.revealElement(element);
 	}
-}
+};
 
 if (!customElements.get('mmx-category-carousel')) {
 	customElements.define('mmx-category-carousel', MMX_CategoryCarousel);

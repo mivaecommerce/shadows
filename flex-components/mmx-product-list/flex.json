@@ -2,11 +2,11 @@
 	"code": "mmx-product-list",
 	"name": "Product List",
 	"type": "component",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-product-list",
 	"category": "product-list",
-	"output_minimal_json": false,
+	"output_minimal_json": true,
 	"description": "## Product List\nA customizable grid based layout that displays multiple products along with filtering and sorting options. Ideal for creating custom product listings or category pages.",
 	"preview_component_selector": "[data-page-code=\"%page_code%\"][data-flex-component=\"%component_code%\"][data-flex-item=\"%element_code%\"]",
 	"sample_data_types": [
@@ -236,16 +236,7 @@
 								"pseudoclasses": [
 									"normal"
 								],
-								"type": "select",
-								"visibility_conditions": {
-									"normal": {
-										"typography_theme": {
-											"theme_mode": [
-												0
-											]
-										}
-									}
-								}
+								"type": "select"
 							}
 						]
 					},
@@ -3537,12 +3528,12 @@
 					"code": "mode",
 					"options": [
 						{
-							"text": "Auto",
-							"value": "auto"
-						},
-						{
 							"text": "Fragment",
 							"value": "fragment"
+						},
+						{
+							"text": "Auto",
+							"value": "auto"
 						},
 						{
 							"text": "None",
@@ -3551,7 +3542,7 @@
 					],
 					"prompt": "Mode",
 					"tooltip": {
-						"content": "\"Auto\": Client-side only. JavaScript builds an ItemList (name and URL) from the loaded products, so it is not in the page source. \"Fragment\": Server-side + client-side. The selected fragment renders into the page source, then is replaced client-side with an ItemList whose names and URLs come from the fragment's Product output for each loaded product. \"None\": No structured data is output.",
+						"content": "\"Fragment\" (recommended): Server-side + client-side. The selected fragment renders into the page source, so crawlers that don't run JavaScript can read it, then is replaced client-side with an ItemList whose names and URLs come from the fragment's Product output for each loaded product. \"Auto\": Client-side only. JavaScript builds an ItemList (name and URL) from the loaded products, so it is not in the page source. \"None\": No structured data is output.",
 						"title": "Structured Data"
 					},
 					"type": "select"
@@ -3735,7 +3726,7 @@
 					"value": "json_ld"
 				},
 				"mode": {
-					"value": "auto"
+					"value": "fragment"
 				}
 			}
 		},
@@ -4265,7 +4256,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-lS1WkWCdM6r/3X0wE6w+yBDQoaSpDpkwsBDZi5MFTh4= sha384-IAFyClA2BPclxiHT/dmvRg4kTio8KcIGUPGRFdB6qb7+3umuqaAr58iP4bGWWQxg sha512-qLqGHcr8GhbSnGOUp1sXf65VO8tKFllnVtz+aRvXoGj8RyGSmT2wrd8Q1HriAkoWt1vWTKMof/m1Zv/FqmHbBg=="
+					"value": "sha256-Llhy6OFYBbtXIiCSblbXaMZCoNeseAPxdZkpIQIIM3o= sha384-ZqBuMO/yxkVqZNXBMM2mKF4O1Jpwr/SWrIq3muB/ZyhhGNoKdj2OvUs3w88NvVB0 sha512-mm3qwaQMmv//y0l/7+5v3WvipN4fC8HapBf5wOck7wRHZresJbdY8pTSyJVV388YhnHZdEmP4xpxG9M+VDWCPg=="
 				},
 				{
 					"name": "crossorigin",
@@ -4307,20 +4298,21 @@
 		}
 	],
 	"depends": {
-		"mmx-accordion": "=26.03.01",
-		"mmx-base": "=26.03.01",
-		"mmx-button": "=26.03.01",
-		"mmx-card": "=26.03.01",
-		"mmx-category-carousel": "=26.03.01",
-		"mmx-dialog": "=26.03.01",
-		"mmx-featured-product": "=26.03.01",
-		"mmx-forms": "=26.03.01",
-		"mmx-hero": "=26.03.01",
-		"mmx-hero-slider": "=26.03.01",
-		"mmx-icons": "=26.03.01",
-		"mmx-messages": "=26.03.01",
-		"mmx-rating": "=26.03.01",
-		"mmx-text": "=26.03.01",
-		"mmx-wishlist": "=26.03.01"
+		"mmx-accordion": "=26.03.02",
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02",
+		"mmx-button": "=26.03.02",
+		"mmx-card": "=26.03.02",
+		"mmx-category-carousel": "=26.03.02",
+		"mmx-dialog": "=26.03.02",
+		"mmx-featured-product": "=26.03.02",
+		"mmx-forms": "=26.03.02",
+		"mmx-hero": "=26.03.02",
+		"mmx-hero-slider": "=26.03.02",
+		"mmx-icons": "=26.03.02",
+		"mmx-messages": "=26.03.02",
+		"mmx-rating": "=26.03.02",
+		"mmx-text": "=26.03.02",
+		"mmx-wishlist": "=26.03.02"
 	}
 }

@@ -1,7 +1,7 @@
 /**
  * MMX / IMAGE GALLERY
  */
-class MMX_ImageGallery extends MMX_Element {
+window.MMX_ImageGallery ??= class MMX_ImageGallery extends MMX_Element {
 
 	static get props() {
 		return {};
@@ -215,10 +215,13 @@ class MMX_ImageGallery extends MMX_Element {
 		navStyle = String(settings.nav_style?.value ?? navStyle);
 		perPage = MMX.coerceNumber(settings.per_page?.value, perPage);
 
+		const styles = MMX.objectToInlineStyles({margin: MMX.objectToCssShorthand(settings?.margin)});
+
 		return /*html*/`
 			<mmx-hero-slider
 				data-autoplay="false"
 				part="${MMX.encodeEntities(location)}"
+				style="${MMX.encodeEntities(styles)}"
 				data-per-page="${MMX.encodeEntities(perPage)}"
 				data-arrow-style="${MMX.encodeEntities(arrowStyle)}"
 				data-nav-style="${MMX.encodeEntities(navStyle)}"
@@ -406,7 +409,7 @@ class MMX_ImageGallery extends MMX_Element {
 			this.moveToSlide(imageTypeIndex);
 		}
 	}
-}
+};
 
 if (!customElements.get('mmx-image-gallery')){
 	customElements.define('mmx-image-gallery', MMX_ImageGallery);

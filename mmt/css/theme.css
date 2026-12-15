@@ -513,6 +513,7 @@
 .t-basket__table {
 	border-collapse: collapse;
 	min-width: 100%;
+	table-layout: fixed;
 }
 
 .t-basket__table-head {
@@ -572,6 +573,7 @@
 .t-basket__product-name {
 	display: block;
 	margin-bottom: 1rem;
+	overflow-wrap: anywhere;
 	text-decoration: none;
 }
 

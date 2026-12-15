@@ -11,7 +11,7 @@
 						<legend>Estimate Shipping</legend>
 						<div class="c-form-list" data-hook="shipping-estimate-fields">
 							<div class="c-form-list__item c-form-list__item--full">
-								<label class="c-form-label" for="shipestimate_state_select" title="State">State</label>
+								<label class="c-form-label" for="shipestimate_state_select">State</label>
 								<div class="c-form-select">
 									<select id="shipestimate_state_select" class="c-form-select__dropdown" name="ShipEstimate:ship_state_select">
 										<mvt:foreach iterator="state" array="states">
@@ -33,7 +33,7 @@
 								<input id="shipestimate_zip" class="c-form-input" type="text" name="ShipEstimate:ship_zip" value="&mvte:global:ShipEstimate:ship_zip;">
 							</div>
 							<div class="c-form-list__item c-form-list__item--full">
-								<label class="c-form-label" for="shipestimate_cntry" title="Country">Country</label>
+								<label class="c-form-label" for="shipestimate_cntry">Country</label>
 								<div class="c-form-select">
 									<select id="shipestimate_cntry" class="c-form-select__dropdown" name="ShipEstimate:ship_cntry">
 										<mvt:foreach iterator="country" array="countries">

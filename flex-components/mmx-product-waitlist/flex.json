@@ -2,7 +2,7 @@
 	"code": "mmx-product-waitlist",
 	"name": "MMX Product Waitlist",
 	"type": "library",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-product-waitlist",
 	"scripts": [
@@ -16,7 +16,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-51nfAoMe3BGtdv0Kc6WYeXITUCQKixbemvdLOEt+Iu4= sha384-EutmLtQEUC5g0fSi56AicyvobWOHfPrdIW/JJMAP4YRBmTG6jM384O3PkW3RZts5 sha512-6ZppA8uo7cnoajjFkUGrVOK48VXplzihR1BqGOKC2+nC99vbajkIyirMIdvipT8hBhAwFZGZGmrR8JsZ5+q/VQ=="
+					"value": "sha256-5Mz27/y3MaUuMQpil1UlrI/oJ3oVPHv9eH+nyl3brbA= sha384-xd+k5PpSnwxUFFOjF22ESKWCMIGMybp1oJdq7rSxxpYbYtragwZuE0XWBVnzIE5Y sha512-ryI88eaeai6E0bgcgAcPIgissWf67TAQ4K6hd4escpeW1VAn1NhNw2ILs5YJ1nu5zcd1tv85vLpOGvyrQWZitw=="
 				},
 				{
 					"name": "crossorigin",
@@ -58,12 +58,13 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01",
-		"mmx-button": "=26.03.01",
-		"mmx-dialog": "=26.03.01",
-		"mmx-forms": "=26.03.01",
-		"mmx-icons": "=26.03.01",
-		"mmx-messages": "=26.03.01",
-		"mmx-text": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02",
+		"mmx-button": "=26.03.02",
+		"mmx-dialog": "=26.03.02",
+		"mmx-forms": "=26.03.02",
+		"mmx-icons": "=26.03.02",
+		"mmx-messages": "=26.03.02",
+		"mmx-text": "=26.03.02"
 	}
 }

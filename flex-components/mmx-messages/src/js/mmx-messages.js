@@ -2,7 +2,7 @@
  * MMX / MESSAGE
  */
 
-class MMX_Message extends MMX_Element {
+window.MMX_Message ??= class MMX_Message extends MMX_Element {
 
 	static get props() {
 		return {
@@ -192,7 +192,7 @@ class MMX_Message extends MMX_Element {
 	#removeSelf() {
 		this.remove();
 	}
-}
+};
 
 if (!customElements.get('mmx-message')) {
 	customElements.define('mmx-message', MMX_Message);

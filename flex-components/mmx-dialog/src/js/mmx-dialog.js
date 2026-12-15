@@ -2,7 +2,7 @@
  * MMX / DIALOG
  */
 
-class MMX_Dialog extends MMX_Element {
+window.MMX_Dialog ??= class MMX_Dialog extends MMX_Element {
 	static get props() {
 		return {
 			'max-width': {
@@ -119,7 +119,7 @@ class MMX_Dialog extends MMX_Element {
 	close() {
 		return this.#dialog().close();
 	}
-}
+};
 
 if (!customElements.get('mmx-dialog')){
 	customElements.define('mmx-dialog', MMX_Dialog);

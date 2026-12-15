@@ -1,5 +1,5 @@
-<mvt:assign name="l.settings:instance:product:product" value="l.settings:product" />
-<mvt:assign name="l.settings:instance:product:product_code" value="l.settings:product:code" />
+<mvt:assign name="l.instance_data:product:product" value="l.settings:product" />
+<mvt:assign name="l.instance_data:product:product_code" value="l.settings:product:code" />
 
 <mvt:comment>Determine component id & page-code</mvt:comment>
 <mvt:if expr="NOT ISNULL l.settings:fragment:code">
@@ -22,7 +22,12 @@
 >
 	<mvt:comment>Init Script</mvt:comment>
 	<script type="application/json">
-		<mvt:eval expr="miva_json_encode( l.settings:instance, '' )" />
+		&mvt:instance:json;
+	</script>
+
+	<mvt:comment>Server Data</mvt:comment>
+	<script type="application/json">
+		<mvt:eval expr="miva_json_encode( l.instance_data, '' )" />
 	</script>
 
 	<mvt:comment>Render Section Heading</mvt:comment>
@@ -54,22 +59,10 @@
 		</mmx-text>
 	</mvt:if>
 
-	<mvt:capture variable="l.theme_stylesheet"><mvt:miva output="off" />
-		<mvt:comment> Theme Badges </mvt:comment>
-		<mvt:if expr="NOT ISNULL l.settings:instance:advanced:message_badges:error_badge:stylesheet">
-			<mvt:eval expr="l.settings:instance:advanced:message_badges:error_badge:stylesheet" />
-		</mvt:if>
-		<mvt:if expr="NOT ISNULL l.settings:instance:advanced:message_badges:empty_badge:stylesheet">
-			<mvt:eval expr="l.settings:instance:advanced:message_badges:empty_badge:stylesheet" />
-		</mvt:if>
-
-		<mvt:if expr="NOT ISNULL l.settings:instance:table_styles:header_typography:stylesheet">	<mvt:eval expr="l.settings:instance:table_styles:header_typography:stylesheet" />	</mvt:if>
-		<mvt:if expr="NOT ISNULL l.settings:instance:table_styles:content_typography:stylesheet">	<mvt:eval expr="l.settings:instance:table_styles:content_typography:stylesheet" />	</mvt:if>
-	<mvt:miva output="on" compresswhitespace="on" /></mvt:capture>
-
-	<mvt:if expr="NOT ISNULL l.theme_stylesheet">
+	<mvt:comment>Theme Stylesheet</mvt:comment>
+	<mvt:if expr="NOT ISNULL l.settings:instance:all_theme_stylesheets">
 		<template data-theme-stylesheet>
-			<mvt:eval expr="l.theme_stylesheet" />
+			&mvt:instance:all_theme_stylesheets;
 		</template>
 	</mvt:if>
 </mmx-product-fitment-list>

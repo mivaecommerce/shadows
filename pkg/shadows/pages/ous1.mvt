@@ -43,7 +43,7 @@
 				</mvt:if>
 				<br>
 				<div class="o-layout__item u-width-5--m">
-					<p class="mm-theme-typography-title-four">&mvt:upsale:name;</p>
+					<p class="mm-theme-typography-title-four u-overflow-wrap-anywhere">&mvt:upsale:name;</p>
 					<p>
 						Code: &mvt:upsale:code;<br>
 						Regular Price: &mvt:upsale:formatted_price;<br>

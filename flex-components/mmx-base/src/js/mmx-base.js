@@ -2,7 +2,7 @@
  * MMX / BASE
  */
 
-const MMX = {};
+window.MMX ??= {};
 
 MMX.variableType = (value) => {
 	const [input, type] = Object.prototype.toString.call(value).match(/\[object (\w+)\]/);
@@ -59,6 +59,21 @@ MMX.coerceString = (value = '', {prefix = '', suffix = '', fallback = ''} = {}) 
 
 MMX.splitString = (value, {separator = ',', trim = true} = {}) => {
 	return String(value).split(separator).map(part => trim ? part.trim() : part);
+};
+
+MMX.SLUGIFY_MAP = Object.entries({
+	A: 'ÀÁÂÃÄÅ', AE: 'Æ', C: 'Ç', D: 'Ð', E: 'ÈÉÊË', I: 'ÌÍÎÏ', N: 'Ñ', O: 'ÒÓÔÕÖØ', U: 'ÙÚÛÜ', Y: 'Ý',
+	a: 'àáâãäå', ae: 'æ', c: 'ç', e: 'èéêë', i: 'ìíîï', n: 'ñ', o: 'ðòóôõöø', u: 'ùúûü', y: 'ýÿ', x: '×', 1: '¹', 2: '²', 3: '³'
+}).reduce((map, [ascii, chars]) => {
+	[...chars].forEach((c) => map[c] = ascii);
+	return map;
+}, {});
+
+MMX.slugify = (value = '') => {
+	return String(value ?? '')
+		.replace(/[\u00a1-\u00ff]/g, (c) => MMX.SLUGIFY_MAP[c] ?? '')
+		.replace(/[^A-Za-z0-9_ \t\n\v\f\r-]/g, '')
+		.replace(/[ \t\n\v\f\r-]+/g, '-');
 };
 
 MMX.normalizeCode = (value) => {
@@ -554,7 +569,7 @@ MMX.concatenateSortBy = (sortBy, customField) => {
 	}
 };
 
-class MMX_FetchQueue {
+window.MMX_FetchQueue ??= class MMX_FetchQueue {
 	#id = 0;
 	#max = 3;
 	#todo = new Map();
@@ -611,12 +626,13 @@ class MMX_FetchQueue {
 				return response?.clone?.() ?? response;
 			});
 	}
-}
+};
 
-MMX.fetchQueue = new MMX_FetchQueue();
+MMX.fetchQueue ??= new MMX_FetchQueue();
 
-class MMX_StyleManager {
+window.MMX_StyleManager ??= class MMX_StyleManager {
 	#cache = new Map();
+	#bundlePromises = new Map();
 
 	// Main Functions
 	adoptStyleSheets(shadowRoot, resourceCodes = []) {
@@ -624,13 +640,68 @@ class MMX_StyleManager {
 			return Promise.resolve(null);
 		}
 
-		const styleSheets = this.#resolveStyleSheets(resourceCodes);
-		const linkSheets = this.#resolveLinkSheets(resourceCodes);
-
-		return Promise.all([...styleSheets, ...linkSheets])
+		return this.#resolveBundle()
+			.then(() => {
+				return Promise.all([
+					...this.#resolveStyleSheets(resourceCodes),
+					...this.#resolveLinkSheets(resourceCodes),
+					...this.#resolveCachedSheets(resourceCodes)
+				]);
+			})
 			.then((sheets) => {
-				shadowRoot.adoptedStyleSheets = sheets.filter(sheet => this.#isAdoptableSheet(sheet));
+				shadowRoot.adoptedStyleSheets = [...new Set(sheets.filter(sheet => this.#isAdoptableSheet(sheet)))];
 			});
+	}
+
+	// Bundle: one stylesheet containing every component's CSS, separated by
+	// per-component markers, so a single request can populate the cache
+	// instead of one request per component
+	#resolveBundle() {
+		const bundleLinks = this.#getBundleLinks();
+
+		if (!bundleLinks.length) {
+			return Promise.resolve(null);
+		}
+
+		return Promise.all(bundleLinks.map(link => this.#fetchBundle(link)));
+	}
+
+	#getBundleLinks() {
+		return [...document.querySelectorAll('link[href][data-resource-code="mmx-bundle-light"], link[href][data-resource-code="mmx-bundle"]')];
+	}
+
+	#fetchBundle(link) {
+		if (!this.#bundlePromises.has(link.href)) {
+			this.#bundlePromises.set(link.href, this.#fetchCssFromLink(link)
+				.then(css => this.#cacheBundleCss(css))
+				.catch(error => {
+					this.#bundlePromises.delete(link.href);
+					console.warn('MMX_StyleManager: failed to fetch or parse the CSS bundle', error);
+					return null;
+				}));
+		}
+
+		return this.#bundlePromises.get(link.href);
+	}
+
+	#cacheBundleCss(css) {
+		const parts = css.split(/\/\* mmx-bundle-component: ([\w-]+) \*\//);
+		const sheets = [];
+
+		for (let i = 1; i < parts.length; i += 2) {
+			const resourceCode = parts[i];
+			const componentCss = parts[i + 1] ?? '';
+
+			if (componentCss.trim().length) {
+				sheets.push(this.#addCssToCache(resourceCode, componentCss));
+			}
+		}
+
+		return Promise.all(sheets);
+	}
+
+	#resolveCachedSheets(resourceCodes = []) {
+		return resourceCodes.map(resourceCode => this.#cache.get(resourceCode)).filter(Boolean);
 	}
 
 	// Cache
@@ -762,9 +833,9 @@ class MMX_StyleManager {
 				return response.text();
 			});
 	}
-}
+};
 
-MMX.styleManager = new MMX_StyleManager();
+MMX.styleManager ??= new MMX_StyleManager();
 
 MMX.Runtime_CAPTCHA_Prepare = (body) => {
 	if (typeof window.AJAX_Runtime_CAPTCHA_Prepare !== 'function') {
@@ -889,7 +960,7 @@ MMX.setWindowLocation = (href) => {
 	window.location.href = href;
 };
 
-class MMX_Element extends HTMLElement {
+window.MMX_Element ??= class MMX_Element extends HTMLElement {
 
 	themeResourcePattern;
 	styleResourceCodes = ['mmx-base'];
@@ -1198,10 +1269,21 @@ class MMX_Element extends HTMLElement {
 
 	getPropValueWithoutDefault(name) {
 		const prop = this.constructor.props[name] || MMX_Element.baseProps[name];
-		const value = name in this.data ? this.data[name] : (this.getAttribute('data-' + name) || '').trim();
+		let value = name in this.data ? this.data[name] : (this.getAttribute('data-' + name) || '').trim();
 
-		if (typeof prop === 'undefined' || !value?.length) {
+		// Empty arrays keep falling back to the default, as they did with the .length check
+		if (typeof prop === 'undefined' || MMX.valueIsEmpty(value) || (Array.isArray(value) && !value.length)) {
 			return null;
+		}
+
+		// Plain objects are only valid for isObject props, as they were with the .length check
+		if (typeof value === 'object' && !Array.isArray(value) && !prop?.isObject) {
+			return null;
+		}
+
+		// Coerce numeric & boolean data values to strings so option-matching & downstream string handling behave consistently
+		if (typeof value === 'number' || typeof value === 'boolean') {
+			value = String(value);
 		}
 
 		if (prop?.options?.length && prop.options.includes(value)) {
@@ -1640,9 +1722,4 @@ class MMX_Element extends HTMLElement {
 
 		this.revealElement?.(element);
 	}
-}
-
-window.MMX = MMX;
-window.MMX_FetchQueue = MMX_FetchQueue;
-window.MMX_StyleManager = MMX_StyleManager;
-window.MMX_Element = MMX_Element;
+};

@@ -1,0 +1,29 @@
+{
+    "code": "mmx-bundle-light",
+    "type": "Z",
+    "is_global": false,
+    "active": true,
+    "attributes": [
+        {
+            "name": "type",
+            "value": "text/css"
+        },
+        {
+            "name": "rel",
+            "value": "stylesheet"
+        },
+        {
+            "name": "data-mmx-resource-type",
+            "value": "adoptable"
+        },
+        {
+            "name": "integrity",
+            "value": "sha256-5dsXM3a/edpGv4SyL1ztNGGHh1fIt1IEAFKvrdZxh14= sha384-vHYzh45elunUlIwN4MYmEnxwUvv9sQtZfnpdr/prwe4aQjtptbczKSo7Qr+gjTgi sha512-QU40PWDGfcQCwHS+EkaGD7NV1c4u4+T08WFU8MZuNLNR2eCtOpjXrumusrTbxy8YMf4ej4mpVHKT6Z2HqdL3yw=="
+        },
+        {
+            "name": "crossorigin",
+            "value": "anonymous"
+        }
+    ],
+    "linked_pages": []
+}

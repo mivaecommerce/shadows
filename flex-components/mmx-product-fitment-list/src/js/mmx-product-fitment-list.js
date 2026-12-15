@@ -1,7 +1,7 @@
 /**
  * MMX / PRODUCT FITMENT LIST
  */
-class MMX_ProductFitmentList extends MMX_Element {
+window.MMX_ProductFitmentList ??= class MMX_ProductFitmentList extends MMX_Element {
 
 	static get props() {
 		return {};
@@ -313,7 +313,7 @@ class MMX_ProductFitmentList extends MMX_Element {
 			</div>
 		`;
 	}
-}
+};
 
 if (!customElements.get('mmx-product-fitment-list')) {
 	customElements.define('mmx-product-fitment-list', MMX_ProductFitmentList);

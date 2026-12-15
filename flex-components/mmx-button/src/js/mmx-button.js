@@ -2,7 +2,7 @@
  * MMX / BUTTON
  */
 
-class MMX_Button extends MMX_Element {
+window.MMX_Button ??= class MMX_Button extends MMX_Element {
 
 	static get props() {
 		return {
@@ -279,7 +279,7 @@ class MMX_Button extends MMX_Element {
 			button.removeEventListener(type, listener, options);
 		}
 	}
-}
+};
 
 if (!customElements.get('mmx-button')){
 	customElements.define('mmx-button', MMX_Button);

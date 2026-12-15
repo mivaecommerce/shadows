@@ -206,23 +206,23 @@
 										<mvt:assign name="l.settings:field:html:class:invalid" value="ternary( l.settings:field:invalid, 'u-color-red', '' )" />
 										<mvt:if expr="l.settings:field:code EQ 'cc_exp'">
 											<div class="t-payment-form__field-set t-payment-form__field-&mvte:field:code;">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<mvt:item name="payment" param="field:code" />
 											</div>
 										<mvt:elseif expr="l.settings:field:code EQ 'cc_number'">
 											<div class="t-payment-form__field-set t-payment-form__field-&mvte:field:code;">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<mvt:item name="payment" param="field:code" />
 											</div>
 										<mvt:elseif expr="l.settings:field:code EQ 'cc_cvv'">
 											<div class="t-payment-form__field-set t-payment-form__field-&mvte:field:code;">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<mvt:item name="payment" param="field:code"/>
 												&mvt:cvv_dialog;
 											</div>
 										<mvt:else>
 											<div class="t-payment-form__field-set t-payment-form__field-&mvte:field:code;" data-hook="mvt-input" data-mvt-id="&mvte:field:code;" data-mvt-classlist="c-form-input" data-mvt-autocomplete="cc-name">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<mvt:item name="payment" param="field:code" />
 											</div>
 										</mvt:if>
@@ -243,23 +243,23 @@
 										<mvt:assign name="l.settings:field:html:class:invalid" value="ternary( l.settings:field:invalid, 'u-color-red', '' )" />
 										<mvt:if expr="l.settings:field:code EQ 'cc_exp'">
 											<div class="t-payment-form__field-set t-payment-form__field-&mvte:field:code;">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<mvt:item name="payment" param="field:code" />
 											</div>
 										<mvt:elseif expr="l.settings:field:code EQ 'cc_number'">
 											<div class="t-payment-form__field-set t-payment-form__field-&mvte:field:code;">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<mvt:item name="payment" param="field:code" />
 											</div>
 										<mvt:elseif expr="l.settings:field:code EQ 'cc_cvv'">
 											<div class="t-payment-form__field-set t-payment-form__field-&mvte:field:code;">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<mvt:item name="payment" param="field:code"/>
 												&mvt:cvv_dialog;
 											</div>
 										<mvt:else>
 											<div class="t-payment-form__field-set t-payment-form__field-&mvte:field:code;" data-hook="mvt-input" data-mvt-id="&mvte:field:code;" data-mvt-classlist="c-form-input" data-mvt-autocomplete="cc-name">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<mvt:item name="payment" param="field:code" />
 											</div>
 										</mvt:if>
@@ -281,19 +281,19 @@
 										<!-- &mvte:field:code; -->
 										<mvt:if expr="'exp' CIN l.settings:field:code">
 											<div class="t-payment-form__field-set t-payment-form__field-exp" data-hook="mvt-auto exp-select-one" data-mvt-id="&mvte:field:code;" data-mvt-classlist="c-form-select__dropdown">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<div class="c-form-inline-set">
 													<mvt:item name="payment" param="field:code" />
 												</div>
 											</div>
 										<mvt:elseif expr="l.settings:field:code EQ 'cc_number'">
 											<div class="t-payment-form__field-set t-payment-form__field-number" data-hook="mvt-input" data-mvt-id="&mvte:field:code;" data-mvt-classlist="c-form-input" data-mvt-autocomplete="cc-number" data-dataHook="detect-card" data-inputmode="numeric" data-pattern="[0-9]*" data-placeholder="**** **** **** ****">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<mvt:item name="payment" param="field:code" />
 											</div>
 										<mvt:elseif expr="'cvv' CIN l.settings:field:code">
 											<div class="t-payment-form__field-set t-payment-form__field-cvv" data-hook="cvv-message-mover">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<div data-hook="mvt-input" data-mvt-id="&mvte:field:code;" data-mvt-classlist="c-form-input c-form-input--cvv" data-mvt-autocomplete="cc-csc" data-inputmode="numeric" data-pattern="[0-9]*" data-placeholder="***">
 													<mvt:item name="payment" param="field:code"/>
 												</div>
@@ -301,47 +301,23 @@
 											</div>
 										<mvt:elseif expr="'fname' CIN l.settings:field:code">
 											<div class="t-payment-form__field-set t-payment-form__field-fname" data-hook="mvt-input" data-mvt-id="&mvte:field:code;" data-mvt-classlist="c-form-input" data-mvt-autocomplete="cc-given-name">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<mvt:item name="payment" param="field:code" />
 											</div>
 										<mvt:elseif expr="'lname' CIN l.settings:field:code">
 											<div class="t-payment-form__field-set t-payment-form__field-lname" data-hook="mvt-input" data-mvt-id="&mvte:field:code;" data-mvt-classlist="c-form-input" data-mvt-autocomplete="cc-family-name">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<mvt:item name="payment" param="field:code" />
 											</div>
 										<mvt:else>
 											<div class="t-payment-form__field-set" data-hook="mvt-auto" data-mvt-id="&mvte:field:code;">
-												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;" title="&mvte:field:prompt;">&mvt:field:prompt;</label>
+												<label class="c-form-label &mvte:field:html:class:invalid;" for="&mvte:field:code;">&mvt:field:prompt;</label>
 												<mvt:item name="payment" param="field:code" />
 											</div>
 										</mvt:if>
 									</mvt:foreach>
 								</div>
 							</div>
-						</mvt:if>
-
-						<mvt:if expr="g.PaymentMethod EQ 'epmivapay:cc' OR g.PaymentMethod EQ 'paypalcp:cc'">
-							<script>
-								['epmivapay_instance_ready', 'paypalcp_instance_ready'].forEach(eventName => {
-									window.addEventListener(eventName, ({detail: instance}) => {
-										const form = document.querySelector('[data-hook~="opay-form"]');
-										const button = form?.querySelector?.('[data-hook~="loading-button"]');
-										const submit = instance.submit.bind(instance);
-
-										instance.submit = (...args) => {
-											window?.singleSubmit?.setFormLoading?.(form);
-											window?.loadingButton?.setButtonLoading?.(button);
-
-											return submit(...args).catch(error => {
-												window?.singleSubmit?.removeFormLoading?.(form);
-												window?.loadingButton?.removeButtonLoading?.(button);
-
-												throw error;
-											});
-										};
-									});
-								});
-							</script>
 						</mvt:if>
 
 						<mvt:if expr="l.settings:payment:capabilities:split">

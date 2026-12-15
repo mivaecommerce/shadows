@@ -1,4 +1,4 @@
-<mvt:assign name="l.settings:instance:fallback_product_image" value="'graphics/' $ padl( g.Store:id, 8, '0' ) $ '/catalog-fallback-image__335x335.jpg'" />
+<mvt:assign name="l.instance_data:fallback_product_image" value="'graphics/' $ padl( g.Store:id, 8, '0' ) $ '/catalog-fallback-image__335x335.jpg'" />
 
 <mvt:if expr="NOT ISNULL l.settings:fragment:code">
 	<mvt:assign name="l.settings:page_code"		value="l.settings:fragment:code" />
@@ -22,7 +22,12 @@
 >
 	<mvt:comment>Init Script</mvt:comment>
 	<script type="application/json">
-		<mvt:eval expr="miva_json_encode( l.settings:instance, '' )" />
+		&mvt:instance:json;
+	</script>
+
+	<mvt:comment>Server Data</mvt:comment>
+	<script type="application/json">
+		<mvt:eval expr="miva_json_encode( l.instance_data, '' )" />
 	</script>
 
 	<mvt:comment>Render Section Heading</mvt:comment>
@@ -54,25 +59,10 @@
 		</mmx-text>
 	</mvt:if>
 
-	<mvt:capture variable="l.theme_stylesheet"><mvt:miva output="off" />
-		<mvt:comment> Theme Buttons </mvt:comment>
-		<mvt:if expr="NOT ISNULL l.settings:instance:bulk:button:textsettings:fields:normal:button_theme:stylesheet">			<mvt:eval expr="l.settings:instance:bulk:button:textsettings:fields:normal:button_theme:stylesheet" />			</mvt:if>
-		<mvt:if expr="NOT ISNULL l.settings:instance:csv:button:textsettings:fields:normal:button_theme:stylesheet">			<mvt:eval expr="l.settings:instance:csv:button:textsettings:fields:normal:button_theme:stylesheet" />			</mvt:if>
-		<mvt:if expr="NOT ISNULL l.settings:instance:add_row_text:textsettings:fields:normal:button_theme:stylesheet">			<mvt:eval expr="l.settings:instance:add_row_text:textsettings:fields:normal:button_theme:stylesheet" />			</mvt:if>
-		<mvt:if expr="NOT ISNULL l.settings:instance:add_to_cart_text:textsettings:fields:normal:button_theme:stylesheet">		<mvt:eval expr="l.settings:instance:add_to_cart_text:textsettings:fields:normal:button_theme:stylesheet" />		</mvt:if>
-
-		<mvt:comment> Theme Typography </mvt:comment>
-		<mvt:if expr="NOT ISNULL l.settings:instance:bulk:heading:textsettings:fields:normal:typography_theme:stylesheet">		<mvt:eval expr="l.settings:instance:bulk:heading:textsettings:fields:normal:typography_theme:stylesheet" />		</mvt:if>
-		<mvt:if expr="NOT ISNULL l.settings:instance:bulk:subheading:textsettings:fields:normal:typography_theme:stylesheet">	<mvt:eval expr="l.settings:instance:bulk:subheading:textsettings:fields:normal:typography_theme:stylesheet" />	</mvt:if>
-		<mvt:if expr="NOT ISNULL l.settings:instance:bulk:body:textsettings:fields:normal:typography_theme:stylesheet">			<mvt:eval expr="l.settings:instance:bulk:body:textsettings:fields:normal:typography_theme:stylesheet" />		</mvt:if>
-		<mvt:if expr="NOT ISNULL l.settings:instance:csv:heading:textsettings:fields:normal:typography_theme:stylesheet">		<mvt:eval expr="l.settings:instance:csv:heading:textsettings:fields:normal:typography_theme:stylesheet" />		</mvt:if>
-		<mvt:if expr="NOT ISNULL l.settings:instance:csv:subheading:textsettings:fields:normal:typography_theme:stylesheet">	<mvt:eval expr="l.settings:instance:csv:subheading:textsettings:fields:normal:typography_theme:stylesheet" />	</mvt:if>
-		<mvt:if expr="NOT ISNULL l.settings:instance:csv:body:textsettings:fields:normal:typography_theme:stylesheet">			<mvt:eval expr="l.settings:instance:csv:body:textsettings:fields:normal:typography_theme:stylesheet" />			</mvt:if>
-	<mvt:miva output="on" compresswhitespace="on" /></mvt:capture>
-
-	<mvt:if expr="NOT ISNULL l.theme_stylesheet">
+	<mvt:comment>Theme Stylesheet</mvt:comment>
+	<mvt:if expr="NOT ISNULL l.settings:instance:all_theme_stylesheets">
 		<template data-theme-stylesheet>
-			<mvt:eval expr="l.theme_stylesheet" />
+			&mvt:instance:all_theme_stylesheets;
 		</template>
 	</mvt:if>
 </mmx-quick-order>

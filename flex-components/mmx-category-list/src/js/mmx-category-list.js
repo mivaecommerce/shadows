@@ -1,7 +1,7 @@
 /**
  * MMX / CATEGORY LIST
  */
-class MMX_CategoryList extends MMX_Element {
+window.MMX_CategoryList ??= class MMX_CategoryList extends MMX_Element {
 
 	static get props() {
 		return {
@@ -326,7 +326,7 @@ class MMX_CategoryList extends MMX_Element {
 			return {};
 		}
 	}
-}
+};
 
 if (!customElements.get('mmx-category-list')) {
 	customElements.define('mmx-category-list', MMX_CategoryList);

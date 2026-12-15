@@ -1,4 +1,4 @@
-class MMX_QuickOrder extends MMX_Element {
+window.MMX_QuickOrder ??= class MMX_QuickOrder extends MMX_Element {
 
 	static get props() {
 		return {
@@ -156,7 +156,7 @@ class MMX_QuickOrder extends MMX_Element {
 		};
 	}
 
-	styleResourceCodes = ['mmx-base', 'mmx-button', 'mmx-text', 'mmx-forms', 'mmx-quick-order'];
+	styleResourceCodes = ['mmx-base', 'mmx-forms', 'mmx-text', 'mmx-button', 'mmx-quick-order'];
 	renderUniquely = true;
 
 	loadedProducts = new Map();
@@ -410,31 +410,31 @@ class MMX_QuickOrder extends MMX_Element {
 			'data-add-to-cart-size': this.data?.add_to_cart_text?.textsettings?.fields?.normal?.button_size?.value,
 			'data-add-to-cart-theme': this.data?.add_to_cart_text?.textsettings?.fields?.normal?.button_theme?.theme_available,
 			'data-add-to-cart-theme-class': this.data?.add_to_cart_text?.textsettings?.fields?.normal?.button_theme?.classname,
-			'data-enable-bulk': this?.data?.bulk?.settings?.enabled,
-			'data-enable-csv': this?.data?.csv?.settings?.enabled,
+			'data-enable-bulk': MMX.isTruthy(this?.data?.bulk?.settings?.enabled),
+			'data-enable-csv': MMX.isTruthy(this?.data?.csv?.settings?.enabled),
 			'data-fallback-product-image': this.data?.fallback_product_image,
 			'data-image-dimensions': this?.data?.advanced?.settings?.product?.image_group?.image_dimensions?.value,
 			'data-image-fit': this?.data?.advanced?.settings?.product?.image_group?.image_fit?.value,
 			'data-image-type': this?.data?.advanced?.settings?.product?.image_group?.image_type?.value,
 			'data-initial-row-count': this?.data?.advanced?.settings?.initial_row_count?.value,
-			'data-message-attributes-required': this?.data?.advanced?.settings?.messages?.attributes_required.value,
-			'data-message-product-available': this?.data?.advanced?.settings?.messages?.product_available.value,
-			'data-message-product-missing-short': this?.data?.advanced?.settings?.messages?.product_missing_short.value,
-			'data-message-product-missing-long': this?.data?.advanced?.settings?.messages?.product_missing_long.value,
-			'data-message-product-unavailable-short': this?.data?.advanced?.settings?.messages?.product_unavailable_short.value,
-			'data-message-product-unavailable-long': this?.data?.advanced?.settings?.messages?.product_unavailable_long.value,
+			'data-message-attributes-required': this?.data?.advanced?.settings?.messages?.attributes_required?.value,
+			'data-message-product-available': this?.data?.advanced?.settings?.messages?.product_available?.value,
+			'data-message-product-missing-short': this?.data?.advanced?.settings?.messages?.product_missing_short?.value,
+			'data-message-product-missing-long': this?.data?.advanced?.settings?.messages?.product_missing_long?.value,
+			'data-message-product-unavailable-short': this?.data?.advanced?.settings?.messages?.product_unavailable_short?.value,
+			'data-message-product-unavailable-long': this?.data?.advanced?.settings?.messages?.product_unavailable_long?.value,
 			'data-search-method': this?.data?.advanced?.settings?.search_method?.value,
 			'data-search-sort': MMX.concatenateSortBy(this?.data?.advanced?.settings?.search_sort?.value, this?.data?.advanced?.settings?.search_sort_customfield?.value),
 			'data-search-placeholder-code': this?.data?.advanced?.settings?.search_placeholder_code?.value,
 			'data-search-placeholder-runtime': this?.data?.advanced?.settings?.search_placeholder_runtime?.value,
 			'data-search-results-title': this?.data?.advanced?.settings?.search_results_title?.value,
-			'data-show-code': this?.data?.advanced?.settings?.product?.show_code?.value,
-			'data-show-discount': this?.data?.advanced?.settings?.product?.show_discount?.value,
-			'data-show-image': this?.data?.advanced?.settings?.product?.image_group?.settings?.enabled,
-			'data-show-inv-available': this?.data?.advanced?.settings?.product?.show_inv_available?.value,
-			'data-show-inv-message': this?.data?.advanced?.settings?.product?.show_inv_message?.value,
-			'data-show-link': this?.data?.advanced?.settings?.product?.show_link?.value,
-			'data-show-sku': this?.data?.advanced?.settings?.product?.show_sku?.value
+			'data-show-code': MMX.isTruthy(this?.data?.advanced?.settings?.product?.show_code?.value),
+			'data-show-discount': MMX.isTruthy(this?.data?.advanced?.settings?.product?.show_discount?.value),
+			'data-show-image': MMX.isTruthy(this?.data?.advanced?.settings?.product?.image_group?.settings?.enabled),
+			'data-show-inv-available': MMX.isTruthy(this?.data?.advanced?.settings?.product?.show_inv_available?.value),
+			'data-show-inv-message': MMX.isTruthy(this?.data?.advanced?.settings?.product?.show_inv_message?.value),
+			'data-show-link': MMX.isTruthy(this?.data?.advanced?.settings?.product?.show_link?.value),
+			'data-show-sku': MMX.isTruthy(this?.data?.advanced?.settings?.product?.show_sku?.value)
 		});
 	}
 
@@ -1416,7 +1416,7 @@ class MMX_QuickOrder extends MMX_Element {
 				${this.renderImage(product)}
 				<div part="search-result-content" class="mmx-quick-order__search-result-content">
 					${this.getPropValue('show-code') ? /*html*/`<div part="search-result-code" class="type-paragraph-xs">Code: ${product.code}</div>` : ''}
-					${this.getPropValue('show-sku') && product.sku.length ? /*html*/`<div part="search-result-sku" class="type-paragraph-xs">SKU: ${product.sku}</div>` : ''}
+					${this.getPropValue('show-sku') && !MMX.valueIsEmpty(product?.sku) ? /*html*/`<div part="search-result-sku" class="type-paragraph-xs">SKU: ${product.sku}</div>` : ''}
 					<div part="search-result-name" class="type-product-name">${product.name}</div>
 					${this.renderPrice(product)}
 					${this.renderInventory(product)}
@@ -1820,7 +1820,7 @@ class MMX_QuickOrder extends MMX_Element {
 			}
 		});
 	}
-}
+};
 
 if (!customElements.get('mmx-quick-order')) {
 	customElements.define('mmx-quick-order', MMX_QuickOrder);

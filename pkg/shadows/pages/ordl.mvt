@@ -26,7 +26,7 @@
 			<div class="o-layout__item u-width-12 u-width-6--m u-width-4--l t-input-font-size t-logn-block">
 				<p class="mm-theme-typography-title-four">Guest Checkout</p>
 				<br>
-				<p><a class="c-button--full mm-theme-button-primary mm-theme-button-primary__small" href="&mvte:urls:OCST:secure;" title="Continue As A Guest">Continue As A Guest</a></p>
+				<p><a class="c-button--full mm-theme-button-primary mm-theme-button-primary__small" href="&mvte:urls:OCST:secure;">Continue As A Guest</a></p>
 				<p>You can create an account at Order Confirmation</p>
 				<mvt:item name="readytheme" param="contentsection( 'paypalcp_configuration' )" />
 				<mvt:item name="readytheme" param="contentsection( 'epmivapay_configuration' )" />

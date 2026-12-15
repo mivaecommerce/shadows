@@ -66,7 +66,7 @@
 		<mvt:comment>Slotted Image</mvt:comment>
 		<mvt:if expr="NOT ISNULL l.settings:hero_image:image:img:image">
 			<mvt:comment>sizes=auto requires width & height attributes</mvt:comment>
-			<mvt:if expr="(l.settings:hero_image:image:img:width GT 0) AND (l.settings:hero_image:image:img:height GT 0)">
+			<mvt:if expr="(l.pos1 EQ 1) AND (l.settings:hero_image:image:img:width GT 0) AND (l.settings:hero_image:image:img:height GT 0)">
 				<mvt:assign name="l.settings:hero_image:image:img:sizes_prefix" value="'auto, '" />
 			<mvt:else>
 				<mvt:assign name="l.settings:hero_image:image:img:sizes_prefix" value="''" />

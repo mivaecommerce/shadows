@@ -2,11 +2,11 @@
 	"code": "mmx-featured-product",
 	"name": "Featured Product",
 	"type": "component",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-featured-product",
 	"category": "featured-product",
-	"output_minimal_json": false,
+	"output_minimal_json": true,
 	"description": "## Featured Product\nA dedicated section that highlights a specific product with an image, description, and a call-to-action button. Ideal for promoting best sellers, new arrivals, or limited-time offers.",
 	"preview_component_selector": "[data-page-code=\"%page_code%\"][data-flex-component=\"%component_code%\"][data-flex-item=\"%element_code%\"]",
 	"sample_data_types": "",
@@ -1160,7 +1160,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-xffjrxU796qVEXchkoSNn0GIvcqydCglQ/dBiIPUfio= sha384-fHXzNVMZQP43CP0ZFHYs7KN8zFPnMCl1wusESdAoaMcK+iE1psTLOwFrt79hLaFD sha512-96XeqzbDfvEcMma/pgYgo9L8knRqUFnGzkeYngpoW6tw+vOtK+4R0u9dhaGFwLWehlPi58DdUfxJxEEEvOqeFQ=="
+					"value": "sha256-ev/TuSB61Aq/mioL4H3sib+c0Q+tqHT9miiqJ/K5Kgw= sha384-Ab9vVDaNAx+OU0g3sqkVXplGg/+EEAKj3OvJh6z1fOfb28QbcVAhDJiATlYuudWf sha512-WPT+nDBW4INbtEkity1zkfUHtL03IpajLbJrHjJqlPNmm37Ru0j/cliHgrAl3Ua24pG/SoN4YSUPp1zr+SG30A=="
 				},
 				{
 					"name": "crossorigin",
@@ -1202,11 +1202,12 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01",
-		"mmx-button": "=26.03.01",
-		"mmx-forms": "=26.03.01",
-		"mmx-hero": "=26.03.01",
-		"mmx-hero-slider": "=26.03.01",
-		"mmx-text": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02",
+		"mmx-button": "=26.03.02",
+		"mmx-forms": "=26.03.02",
+		"mmx-hero": "=26.03.02",
+		"mmx-hero-slider": "=26.03.02",
+		"mmx-text": "=26.03.02"
 	}
 }

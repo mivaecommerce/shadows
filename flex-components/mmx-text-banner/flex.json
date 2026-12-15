@@ -2,7 +2,7 @@
 	"code": "mmx-text-banner",
 	"name": "Text Banner",
 	"type": "component",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-text-banner",
 	"category": "text-banner",
@@ -262,16 +262,7 @@
 								"pseudoclasses": [
 									"normal"
 								],
-								"type": "select",
-								"visibility_conditions": {
-									"normal": {
-										"typography_theme": {
-											"theme_mode": [
-												0
-											]
-										}
-									}
-								}
+								"type": "select"
 							}
 						]
 					},
@@ -771,11 +762,11 @@
 	"instance_template": "src/templates/instance.mvt",
 	"preview": "src/images/preview.svg",
 	"detailed_preview": "src/images/detailed_preview.svg",
-	"initialization_template": "src/templates/init.mvt",
 	"depends": {
-		"mmx-base": "=26.03.01",
-		"mmx-button": "=26.03.01",
-		"mmx-hero": "=26.03.01",
-		"mmx-text": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02",
+		"mmx-button": "=26.03.02",
+		"mmx-hero": "=26.03.02",
+		"mmx-text": "=26.03.02"
 	}
 }

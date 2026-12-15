@@ -5,8 +5,8 @@
             "item_code": "product-details",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "initial_display": {
@@ -26,10 +26,11 @@
                     },
                     "structured_data": {
                         "fragment": {
-                            "visible": 0
+                            "value": "json_ld",
+                            "visible": 1
                         },
                         "mode": {
-                            "value": "auto"
+                            "value": "fragment"
                         }
                     },
                     "update_url_with_variant_id": {

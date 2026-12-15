@@ -94,7 +94,7 @@
 								<a class="mm-theme-button-secondary mm-theme-button-secondary__small c-button--full" href="&mvte:urls:CSBE:auto_sep;Subscription_ID=&mvta:subscription:id;&amp;CSRF_Token=&mvta:global:Basket:csrf_token;">Edit Subscription</a>
 							</mvt:if>
 						</p>
-						<div class="mm-theme-typography-subheading-extra-small">&mvt:item:name;</div>
+						<div class="mm-theme-typography-subheading-extra-small u-overflow-wrap-anywhere">&mvt:item:name;</div>
 						<div>
 							<mvt:foreach iterator="option" array="item:options">
 								<div>

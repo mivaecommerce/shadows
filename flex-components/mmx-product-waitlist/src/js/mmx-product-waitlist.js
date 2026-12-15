@@ -1,7 +1,7 @@
 /**
  * MMX / PRODUCT WAITLIST
  */
-class MMX_ProductWaitlist extends MMX_Element {
+window.MMX_ProductWaitlist ??= class MMX_ProductWaitlist extends MMX_Element {
 
 	static get props() {
 		return {};
@@ -111,6 +111,7 @@ class MMX_ProductWaitlist extends MMX_Element {
 
 	#renderDialogHeading() {
 		return this.renderTextProperty(this.#settings?.dialog_heading_settings?.heading, {
+			prefix: 'heading_',
 			className: 'dialog-heading',
 			defaultStyle: 'title-4',
 			defaultTag: 'p'
@@ -119,6 +120,7 @@ class MMX_ProductWaitlist extends MMX_Element {
 
 	#renderFormHeading() {
 		return this.renderTextProperty(this.#settings?.heading_settings?.heading, {
+			prefix: 'heading_',
 			className: 'heading',
 			defaultStyle: 'body',
 			defaultTag: 'p'
@@ -270,7 +272,7 @@ class MMX_ProductWaitlist extends MMX_Element {
 			content: MMX.encodeEntities(text)
 		});
 	}
-}
+};
 
 if (!customElements.get('mmx-product-waitlist')) {
 	customElements.define('mmx-product-waitlist', MMX_ProductWaitlist);

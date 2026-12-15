@@ -1,7 +1,7 @@
 /**
  * MMX / VIDEO
  */
-class MMX_Video extends MMX_Hero {
+window.MMX_Video ??= class MMX_Video extends MMX_Hero {
 
 	static get props() {
 		return MMX.assign(MMX_Video.videoProps, MMX_Hero.props);
@@ -165,7 +165,7 @@ class MMX_Video extends MMX_Hero {
 			</div>
 		`;
 	}
-}
+};
 
 if (!customElements.get('mmx-video')) {
 	customElements.define('mmx-video', MMX_Video);

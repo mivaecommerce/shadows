@@ -8,9 +8,10 @@
 </mvt:if>
 
 <mvt:comment>Pass Server Data</mvt:comment>
-<mvt:assign name="l.settings:instance:server:search" value="g.Search" />
+<mvt:assign name="l.instance_data:server:search" value="g.Search" />
 
 <mvt:comment>Determine Automatic Category</mvt:comment>
+<mvt:assign name="l.category_code" value="l.settings:instance:products:category:category_code" />
 <mvt:if expr="
 	l.settings:instance:products:product_set:value EQ 'auto' OR
 	(
@@ -20,11 +21,12 @@
 		) AND l.settings:instance:products:category_source:value EQ 'auto'
 	)
 ">
-	<mvt:assign name="l.settings:instance:products:category:category_code" value="l.settings:category:code" />
-	<mvt:assign name="l.settings:instance:products:category:category" value="l.settings:category" />
+	<mvt:assign name="l.category_code" value="l.settings:category:code" />
+	<mvt:assign name="l.instance_data:products:category:category_code" value="l.settings:category:code" />
+	<mvt:assign name="l.instance_data:products:category:category" value="l.settings:category" />
 </mvt:if>
 
-<mvt:comment>Determine Automatic Product</mvt:comment>
+<mvt:comment>Determine Automatic Product (read back through l.product_code: reading a missing l.instance_data member creates it as '', which the server data island would then send over the instance value)</mvt:comment>
 <mvt:if expr="
 	l.settings:instance:products:product_set:value EQ 'auto' OR
 	(
@@ -32,18 +34,19 @@
 		l.settings:instance:products:related_source:value EQ 'auto'
 	)
 ">
-	<mvt:assign name="l.settings:instance:products:product:product_code" value="l.settings:product:code" />
-	<mvt:assign name="l.settings:instance:products:product:product" value="l.settings:product" />
+	<mvt:assign name="l.product_code" value="l.settings:product:code" />
+	<mvt:assign name="l.instance_data:products:product:product_code" value="l.settings:product:code" />
+	<mvt:assign name="l.instance_data:products:product:product" value="l.settings:product" />
 </mvt:if>
 
 <mvt:comment>Determine Showcase Context</mvt:comment>
 <mvt:if expr="l.settings:instance:products:product_set:value EQ 'merchandising'">
 	<mvt:if expr="l.settings:instance:products:showcase:context:product_id">
-		<mvt:assign name="l.settings:instance:products:showcase:context:product" value="l.settings:product" />
+		<mvt:assign name="l.instance_data:products:showcase:context:product" value="l.settings:product" />
 	</mvt:if>
 
 	<mvt:if expr="l.settings:instance:products:showcase:context:category_id">
-		<mvt:assign name="l.settings:instance:products:showcase:context:category" value="l.settings:category" />
+		<mvt:assign name="l.instance_data:products:showcase:context:category" value="l.settings:category" />
 	</mvt:if>
 </mvt:if>
 
@@ -55,16 +58,16 @@
 	l.settings:instance:products:product_set:value EQ 'category' OR
 	(
 		l.settings:instance:products:product_set:value EQ 'auto' AND
-		ISNULL l.settings:instance:products:product:product_code AND
-		NOT ISNULL l.settings:instance:products:category:category_code
+		ISNULL l.product_code AND
+		NOT ISNULL l.category_code
 	)
 ">
-	<mvt:assign name="l.settings:content_params:category" value="l.settings:instance:products:category:category_code" />
+	<mvt:assign name="l.settings:content_params:category" value="l.category_code" />
 <mvt:elseif expr="
 	l.settings:instance:products:product_set:value EQ 'search' OR
 	(
 		l.settings:instance:products:product_set:value EQ 'auto' AND
-		ISNULL l.settings:instance:products:product:product_code
+		ISNULL l.product_code
 	)
 ">
 	<mvt:assign name="l.settings:content_params:search_term" value="g.Search" />
@@ -107,7 +110,12 @@
 >
 	<mvt:comment>Init Script</mvt:comment>
 	<script type="application/json">
-		<mvt:eval expr="miva_json_encode( l.settings:instance, '')" />
+		&mvt:instance:json;
+	</script>
+
+	<mvt:comment>Server Data</mvt:comment>
+	<script type="application/json">
+		<mvt:eval expr="miva_json_encode( l.instance_data, '' )" />
 	</script>
 
 	<mvt:comment>Render Section Heading</mvt:comment>
@@ -139,34 +147,10 @@
 		</mmx-text>
 	</mvt:if>
 
-	<mvt:capture variable="l.theme_stylesheet"><mvt:miva output="off" />
-		<mvt:comment> Theme Badges </mvt:comment>
-		<mvt:if expr="NOT ISNULL l.settings:instance:advanced:message_badges:error_badge:stylesheet">
-			<mvt:eval expr="l.settings:instance:advanced:message_badges:error_badge:stylesheet" />
-		</mvt:if>
-
-		<mvt:comment> Theme Buttons </mvt:comment>
-		<mvt:if expr="NOT ISNULL l.settings:instance:advanced:settings:button:adpr_text:textsettings:fields:normal:button_theme:stylesheet">
-			<mvt:eval expr="l.settings:instance:advanced:settings:button:adpr_text:textsettings:fields:normal:button_theme:stylesheet" />
-		</mvt:if>
-
-		<mvt:comment> Theme Typography </mvt:comment>
-		<mvt:if expr="NOT ISNULL l.settings:instance:advanced:settings:product_name_typography:stylesheet">
-			<mvt:eval expr="l.settings:instance:advanced:settings:product_name_typography:stylesheet" />
-		</mvt:if>
-
-		<mvt:if expr="NOT ISNULL l.settings:instance:advanced:settings:displayed_price_typography:stylesheet">
-			<mvt:eval expr="l.settings:instance:advanced:settings:displayed_price_typography:stylesheet" />
-		</mvt:if>
-
-		<mvt:if expr="NOT ISNULL l.settings:instance:advanced:settings:additional_price_typography:stylesheet">
-			<mvt:eval expr="l.settings:instance:advanced:settings:additional_price_typography:stylesheet" />
-		</mvt:if>
-	<mvt:miva output="on" compresswhitespace="on" /></mvt:capture>
-
-	<mvt:if expr="NOT ISNULL l.theme_stylesheet">
+	<mvt:comment>Theme Stylesheet</mvt:comment>
+	<mvt:if expr="NOT ISNULL l.settings:instance:all_theme_stylesheets">
 		<template data-theme-stylesheet>
-			<mvt:eval expr="l.theme_stylesheet" />
+			&mvt:instance:all_theme_stylesheets;
 		</template>
 	</mvt:if>
 </mmx-product-carousel>

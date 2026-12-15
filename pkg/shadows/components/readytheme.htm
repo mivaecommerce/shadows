@@ -53,15 +53,15 @@
 </mvt:if>
 
 <mvt:comment><!-- Subscription Update --></mvt:comment>
-<mvt:if expr="g.Action EQ 'UCSB'">
+<mvt:if expr="g.Action EQ 'UCSB' AND NOT l.settings:messages:error_message_count">
 	<p id="js-subscription-success" class="x-messages x-messages--success"><span class="u-icon-check"></span> Subscription Successfully Updated</p>
 </mvt:if>
 
 <mvt:comment><!-- Coupon Success Message --></mvt:comment>
-<mvt:if expr="g.Action EQ 'ACPN' AND ISNULL l.settings:messages:error_message_count">
+<mvt:if expr="g.Action EQ 'ACPN' AND NOT l.settings:messages:error_message_count">
 	<p class="x-messages x-messages--success">Your Promo Code Has Been Applied</p>
 </mvt:if>
-<mvt:if expr="g.Action EQ 'RCPN' AND ISNULL l.settings:messages:error_message_count">
+<mvt:if expr="g.Action EQ 'RCPN' AND NOT l.settings:messages:error_message_count">
 	<p class="x-messages x-messages--info">Your Promo Code Has Been Removed</p>
 </mvt:if>
 ]]></Template><Notes>#Set_Current_Time#</Notes><CSS_ID/><CSS_Class>t-global-messages</CSS_Class></ContentSection_Add><ContentSection_Delete code="forgot-password"/><ContentSection_Add><Active>true</Active><Code>forgot-password</Code><Name>Forgot Password Modal Dialog</Name><Description/><Template><![CDATA[<div class="c-dialog" data-dialog="forgot-password" aria-hidden="true">
@@ -95,7 +95,7 @@
 								</div>
 							</mvt:if>
 							<div class="c-form-list__item c-form-list__item--full">
-								<input class="mm-theme-button-primary mm-theme-button-primary__small c-button--full" type="submit" value="Submit" title="Submit" data-hook="loading-button">
+								<input class="mm-theme-button-primary mm-theme-button-primary__small c-button--full" type="submit" value="Submit" data-hook="loading-button">
 							</div>
 						</div>
 					</fieldset>
@@ -885,12 +885,12 @@
 		<mvt:foreach iterator="navigationitem" array="readytheme:navigationitems">
 			<li class="x-category-tree__list x-category-tree__list--level-1">
 				<mvt:if expr="l.settings:navigationitem:link_dest EQ l.settings:page:code">
-					<a class="x-category-tree__link mm-theme-button-secondary-navigation mm-theme-button-secondary-navigation__medium x-category-tree__link--current" href="&mvt:navigationitem:url;" title="&mvte:navigationitem:name;" target="&mvte:navigationitem:link_targ;">&mvte:navigationitem:name;</a>
+					<a class="x-category-tree__link mm-theme-button-secondary-navigation mm-theme-button-secondary-navigation__medium x-category-tree__link--current" href="&mvt:navigationitem:url;" target="&mvte:navigationitem:link_targ;">&mvte:navigationitem:name;</a>
 				<mvt:else>
 					<mvt:if expr="l.settings:navigationitem:link_type EQ 'N'">
 						<span class="x-category-tree__text mm-theme-button-secondary-navigation mm-theme-button-secondary-navigation__medium">&mvte:navigationitem:name;</span>
 					<mvt:else>
-						<a class="x-category-tree__link mm-theme-button-secondary-navigation mm-theme-button-secondary-navigation__medium" href="&mvte:navigationitem:url;" title="&mvte:navigationitem:name;" target="&mvte:navigationitem:link_targ;">&mvte:navigationitem:name;</a>
+						<a class="x-category-tree__link mm-theme-button-secondary-navigation mm-theme-button-secondary-navigation__medium" href="&mvte:navigationitem:url;" target="&mvte:navigationitem:link_targ;">&mvte:navigationitem:name;</a>
 					</mvt:if>
 				</mvt:if>
 			</li>
@@ -951,7 +951,7 @@
 				</mvt:if>
 			</mvt:foreach>
 			<li class="x-category-tree__list x-category-tree__list--level-1 x-category-tree__section-title">
-				<a class="mm-theme-button-secondary-link mm-theme-button-secondary-link__medium x-category-tree__link" href="&mvte:urls:SFNT:secure_sep;Action=LOGO" title="Log Out">Log Out</a>
+				<a class="mm-theme-button-secondary-link mm-theme-button-secondary-link__medium x-category-tree__link" href="&mvte:urls:SFNT:secure_sep;Action=LOGO">Log Out</a>
 			</li>
 			<li class="x-category-tree__list">
 				<mvt:item name="readytheme" param="contentsection( 'helpful_info' )" />

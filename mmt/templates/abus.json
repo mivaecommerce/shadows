@@ -5,8 +5,8 @@
             "item_code": "image-and-text",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "content_theme": {
@@ -81,9 +81,6 @@
                                         "visible": 0
                                     },
                                     "heading_style": {
-                                        "visible": 0
-                                    },
-                                    "heading_tag": {
                                         "visible": 0
                                     },
                                     "typography_theme": {
@@ -150,8 +147,8 @@
             "item_code": "image-and-text-2",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "content_theme": {
@@ -228,9 +225,6 @@
                                     "heading_style": {
                                         "visible": 0
                                     },
-                                    "heading_tag": {
-                                        "visible": 0
-                                    },
                                     "typography_theme": {
                                         "code": "title-2",
                                         "theme_mode": 1
@@ -295,8 +289,8 @@
             "item_code": "one-across",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "content_theme": {
@@ -469,8 +463,8 @@
             "item_code": "text-area",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "desktop": {
@@ -548,9 +542,6 @@
                                     "heading_style": {
                                         "visible": 0
                                     },
-                                    "heading_tag": {
-                                        "visible": 0
-                                    },
                                     "typography_theme": {
                                         "code": "title-3",
                                         "theme_mode": 1
@@ -592,8 +583,8 @@
             "item_code": "text-area-2",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "desktop": {
@@ -669,9 +660,6 @@
                                         "visible": 0
                                     },
                                     "heading_style": {
-                                        "visible": 0
-                                    },
-                                    "heading_tag": {
                                         "visible": 0
                                     },
                                     "typography_theme": {

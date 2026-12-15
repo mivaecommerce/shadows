@@ -3893,6 +3893,10 @@ a.u-text-underline:hover {
 	word-wrap: break-word;
 }
 
+.u-overflow-wrap-anywhere {
+	overflow-wrap: anywhere;
+}
+
 .u-word-wrap-normal {
 	word-wrap: normal;
 }

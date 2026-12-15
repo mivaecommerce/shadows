@@ -51,7 +51,7 @@
 				</mvt:if>
 			</mvt:foreach>
 			<li class="x-category-tree__list x-category-tree__list--level-1 x-category-tree__section-title">
-				<a class="mm-theme-button-secondary-link mm-theme-button-secondary-link__medium x-category-tree__link" href="&mvte:urls:SFNT:secure_sep;Action=LOGO" title="Log Out">Log Out</a>
+				<a class="mm-theme-button-secondary-link mm-theme-button-secondary-link__medium x-category-tree__link" href="&mvte:urls:SFNT:secure_sep;Action=LOGO">Log Out</a>
 			</li>
 			<li class="x-category-tree__list">
 				<mvt:item name="readytheme" param="contentsection( 'helpful_info' )" />

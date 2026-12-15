@@ -1,7 +1,7 @@
 /**
  * MMX / CARD
  */
-class MMX_Card extends MMX_Element {
+window.MMX_Card ??= class MMX_Card extends MMX_Element {
 
 	static get props() {
 		return {
@@ -55,7 +55,7 @@ class MMX_Card extends MMX_Element {
 	getCustomFieldValueFromRecord(customField = '', record = {}) {
 		return MMX.getCustomFieldValueFromRecord(customField, record);
 	}
-}
+};
 
 if (!customElements.get('mmx-card')) {
 	customElements.define('mmx-card', MMX_Card);
@@ -64,7 +64,7 @@ if (!customElements.get('mmx-card')) {
 /**
  * MMX / PRODUCT CARD
  */
-class MMX_ProductCard extends MMX_Card {
+window.MMX_ProductCard ??= class MMX_ProductCard extends MMX_Card {
 
 	static get props() {
 		return MMX.assign(MMX_ProductCard.productCardProps, MMX_Card.props);
@@ -1162,7 +1162,7 @@ class MMX_ProductCard extends MMX_Card {
 			}
 		});
 	}
-}
+};
 
 if (!customElements.get('mmx-product-card')) {
 	customElements.define('mmx-product-card', MMX_ProductCard);
@@ -1171,7 +1171,7 @@ if (!customElements.get('mmx-product-card')) {
 /**
  * MMX / CATEGORY CARD
  */
-class MMX_CategoryCard extends MMX_Card {
+window.MMX_CategoryCard ??= class MMX_CategoryCard extends MMX_Card {
 
 	static get props() {
 		return MMX.assign(MMX_CategoryCard.categoryCardProps, MMX_Card.props);
@@ -1470,7 +1470,7 @@ class MMX_CategoryCard extends MMX_Card {
 			borderWidth
 		};
 	}
-}
+};
 
 if (!customElements.get('mmx-category-card')) {
 	customElements.define('mmx-category-card', MMX_CategoryCard);

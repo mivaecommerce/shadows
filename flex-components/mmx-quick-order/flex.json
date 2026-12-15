@@ -2,11 +2,11 @@
 	"code": "mmx-quick-order",
 	"name": "Quick Order",
 	"type": "component",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-quick-order",
 	"category": "quick-order",
-	"output_minimal_json": false,
+	"output_minimal_json": true,
 	"description": "## Quick Order\nA streamlined ordering tool that allows customers to quickly add multiple products to their cart without navigating through individual product pages. Ideal for B2B buyers or frequent shoppers looking for efficiency.",
 	"preview_component_selector": "[data-page-code=\"%page_code%\"][data-flex-component=\"%component_code%\"][data-flex-item=\"%element_code%\"]",
 	"sample_data_types": "",
@@ -227,16 +227,7 @@
 								"pseudoclasses": [
 									"normal"
 								],
-								"type": "select",
-								"visibility_conditions": {
-									"normal": {
-										"typography_theme": {
-											"theme_mode": [
-												0
-											]
-										}
-									}
-								}
+								"type": "select"
 							}
 						]
 					},
@@ -439,16 +430,7 @@
 								"pseudoclasses": [
 									"normal"
 								],
-								"type": "select",
-								"visibility_conditions": {
-									"normal": {
-										"typography_theme": {
-											"theme_mode": [
-												0
-											]
-										}
-									}
-								}
+								"type": "select"
 							}
 						]
 					},
@@ -1056,16 +1038,7 @@
 								"pseudoclasses": [
 									"normal"
 								],
-								"type": "select",
-								"visibility_conditions": {
-									"normal": {
-										"typography_theme": {
-											"theme_mode": [
-												0
-											]
-										}
-									}
-								}
+								"type": "select"
 							}
 						]
 					},
@@ -2238,7 +2211,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-ZhpL+7T6/3DRMOBV+rFow5MUHzVqrHGdcFoo5yEmb8Y= sha384-jnTvCfKEE3DBTYvP+22xtDdU2iDTWly8Z5DveW6alP2jx8OlY3r24OmNozzYfmiU sha512-y/I02K9PHwp1spGy/ABYCFzeg9sxfpF0pnq9SPzygteZVrSY3MuyJdLLsYzlBuwdKegO30pJliLrWUbE7T2pJw=="
+					"value": "sha256-0T7Icxpgb3+qrZY2x2vsvbnoWtLT1T2UjUZDPvsvtfI= sha384-Ysxts6mkLZHuhCLp4B7BFOb1LPfkGxaeCnOqwHNfqChHDspVkPTyvxYC9UaK0wcS sha512-lmmIQZWLv8VF0BavMFlGxPxM8LC0OpP05lp/MMpCaT1jdvAQiIYmPjahdfPWQSTgxCdk1Ib1ujZWaNsP71q42Q=="
 				},
 				{
 					"name": "crossorigin",
@@ -2270,7 +2243,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-KGHEeIOrcQb5VMRGYZnSYBHZND6Inxugdo+YqIySEGU= sha384-UmzKtpg9yZDQQmgeIY0uVbB7cPTc0rjmhY1gd1G3U1gJqmyZrJGzayPafTvC1eme sha512-Sqzk8qmWcrmmHmO4sH83DYTWPIsoT48dIZkiKnzmDywvwUCeGTD5FlxyTHn/py4ZeFkUEnOqKaA0LBlSW3eSpg=="
+					"value": "sha256-k59HH5cELvUVzixGZFjT0b+mUTuBy5arWm974Ahrki8= sha384-F7SX/B7cpWrtAHznnnb6d8S3oHOHKEc6kaLv+s1JpY3Hwq5FXGlgDi5DQjp1PYTc sha512-t4OOGXQ+CS+BAHeph3TCcPzHAI4gD4DwcpOA7KncBgT0aFRSqOcWQ/Wa3AQbWy903GEaeI7IqTibJNngJDxBWA=="
 				},
 				{
 					"name": "crossorigin",
@@ -2280,11 +2253,12 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01",
-		"mmx-button": "=26.03.01",
-		"mmx-csv": "=26.03.01",
-		"mmx-featured-product": "=26.03.01",
-		"mmx-icons": "=26.03.01",
-		"mmx-text": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02",
+		"mmx-button": "=26.03.02",
+		"mmx-csv": "=26.03.02",
+		"mmx-featured-product": "=26.03.02",
+		"mmx-icons": "=26.03.02",
+		"mmx-text": "=26.03.02"
 	}
 }

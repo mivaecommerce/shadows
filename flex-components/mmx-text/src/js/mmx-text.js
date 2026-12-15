@@ -1,7 +1,7 @@
 /**
  * MMX / TEXT
  */
-class MMX_Text extends MMX_Element {
+window.MMX_Text ??= class MMX_Text extends MMX_Element {
 
 	static get props() {
 		return {
@@ -309,7 +309,7 @@ class MMX_Text extends MMX_Element {
 	#getSpacingClass() {
 		return 'mmx-text__spacing--' + this.getPropValue('spacing');
 	}
-}
+};
 
 if (!customElements.get('mmx-text')) {
 	customElements.define('mmx-text', MMX_Text);

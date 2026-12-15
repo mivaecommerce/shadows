@@ -1,7 +1,7 @@
 /**
  * MMX / IMAGE ACROSS
  */
-class MMX_ImageAcross extends MMX_Element {
+window.MMX_ImageAcross ??= class MMX_ImageAcross extends MMX_Element {
 	#auto_image_ratio;
 	#scroll_position;
 	#resize_observer;
@@ -299,7 +299,7 @@ class MMX_ImageAcross extends MMX_Element {
 
 		this.shadowImagesContainer().scrollLeft	= new_position;
 	}
-}
+};
 
 if (!customElements.get('mmx-image-across')) {
 	customElements.define('mmx-image-across', MMX_ImageAcross);

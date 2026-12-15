@@ -1,7 +1,7 @@
 /**
  * MMX / RICH TEXT EDITOR
  */
-class MMX_TextEditor extends MMX_Element {
+window.MMX_TextEditor ??= class MMX_TextEditor extends MMX_Element {
 
 	static get props() {
 		return {
@@ -44,7 +44,7 @@ class MMX_TextEditor extends MMX_Element {
 	renderContent() {
 		return this.getPropValue('content');
 	}
-}
+};
 
 if (!customElements.get('mmx-text-editor')) {
 	customElements.define('mmx-text-editor', MMX_TextEditor);

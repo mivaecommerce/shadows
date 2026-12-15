@@ -1,7 +1,7 @@
 /**
  * MMX / HERO
  */
-class MMX_Hero extends MMX_Element {
+window.MMX_Hero ??= class MMX_Hero extends MMX_Element {
 
 	static get props() {
 		return {
@@ -447,7 +447,7 @@ class MMX_Hero extends MMX_Element {
 		const content = this.shadowRoot.querySelector('.mmx-hero__content');
 
 		// Show Hide Content Based on Data Settings
-		if ([0, false, 'false'].includes(this.data?.content?.settings?.enabled)) {
+		if (this.getAttribute('data-init') === 'script' && !MMX.isTruthy(this.data?.content?.settings?.enabled)) {
 			if (content) {
 				content.style.display = 'none';
 			}
@@ -1022,7 +1022,7 @@ class MMX_Hero extends MMX_Element {
 			'data-button-theme-class': this.data?.content?.settings?.enabled ? this.data?.content?.button?.textsettings?.fields?.normal?.button_theme?.classname : undefined
 		});
 	}
-}
+};
 
 if (!customElements.get('mmx-hero')) {
 	customElements.define('mmx-hero', MMX_Hero);

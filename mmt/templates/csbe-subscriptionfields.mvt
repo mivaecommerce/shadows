@@ -19,8 +19,8 @@
 					</mvt:if>
 				</p>
 				<div class="o-layout__item u-width-12 u-width-6--l">
-					<p class="mm-theme-typography-paragraph-extra-small">SKU: &mvte:item:code;</p>
-					<p class="mm-theme-typography-title-three">&mvt:item:name;</p>
+					<p class="mm-theme-typography-paragraph-extra-small u-overflow-wrap-anywhere">SKU: &mvte:item:code;</p>
+					<p class="mm-theme-typography-title-three u-overflow-wrap-anywhere">&mvt:item:name;</p>
 					<mvt:if expr="l.settings:item:option_count">
 						<p class="mm-theme-typography-paragraph-extra-small">
 							<mvt:foreach iterator="option" array="item:options">
@@ -67,7 +67,7 @@
 							</p>
 							<mvt:if expr="l.settings:subscriptionfields:productsubscriptionsettings:can_date">
 								<div class="o-layout__item">
-									<label class="c-form-label u-text-medium" for="nextOrderDateDisplay" title="Next Order Date">Next Order Date:</label>
+									<label class="c-form-label u-text-medium" for="nextOrderDateDisplay">Next Order Date:</label>
 									<input data-hook="nextOrderDate_Year" type="hidden" name="NextOrderDate_Year" value="&mvte:global:NextOrderDate_Year;" />
 									<input data-hook="nextOrderDate_Month" type="hidden" name="NextOrderDate_Month" value="&mvte:global:NextOrderDate_Month;" />
 									<input data-hook="nextOrderDate_Day" type="hidden" name="NextOrderDate_Day" value="&mvte:global:NextOrderDate_Day;" />
@@ -128,7 +128,7 @@
 								</div>
 							</mvt:if>
 							<div class="c-form-list__item c-form-list__item--full &mvte:global:SubscriptionAddress_Row;">
-								<label class="c-form-label u-text-medium" for="Address_ID" title="Shipping Address">Shipping Address:</label>
+								<label class="c-form-label u-text-medium" for="Address_ID">Shipping Address:</label>
 								<div class="c-form-select">
 									<select id="Address_ID" class="c-form-select__dropdown c-form-input--large" data-hook="Address_ID" name="Address_ID" required>
 										<mvt:foreach iterator="address" array="customer:addresses">
@@ -142,7 +142,7 @@
 								</div>
 							</div>
 							<div class="c-form-list__item c-form-list__item--full &mvte:global:SubscriptionShipping_Row;">
-								<label class="c-form-label u-text-medium" for="ShippingMethod" title="Shipping Method">Shipping Method:</label>
+								<label class="c-form-label u-text-medium" for="ShippingMethod">Shipping Method:</label>
 								<div class="c-form-select">
 									<select id="ShippingMethod" class="c-form-select__dropdown c-form-input--large" data-hook="ShippingMethod" name="ShippingMethod" required>
 										<mvt:if expr="l.settings:subscriptionfields:ship_id EQ 0">
@@ -163,7 +163,7 @@
 								</div>
 							</div>
 							<div class="c-form-list__item c-form-list__item--full &mvte:global:SubscriptionPaymentCard_Row;">
-								<label class="c-form-label u-text-medium" for="PaymentCard_ID" title="Payment Method">Payment Method:</label>
+								<label class="c-form-label u-text-medium" for="PaymentCard_ID">Payment Method:</label>
 								<div class="c-form-select">
 									<select id="PaymentCard_ID" class="c-form-select__dropdown c-form-input--large" data-hook="PaymentCard_ID" name="PaymentCard_ID" required>
 										<mvt:if expr="l.settings:subscriptionfields:custpc_id EQ 0">

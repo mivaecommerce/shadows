@@ -26,7 +26,7 @@
 >
 	<mvt:comment>Init Script</mvt:comment>
 	<script type="application/json">
-		<mvt:eval expr="miva_json_encode( l.settings:instance, '')" />
+		&mvt:instance:json;
 	</script>
 
 	<mvt:comment>Slotted Image</mvt:comment>

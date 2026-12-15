@@ -21,14 +21,14 @@
 
 <mvt:comment>Determine Submit Destination URL</mvt:comment>
 <mvt:if expr="s.request_method EQ 'POST' AND ISNULL l.settings:instance:controls:submit_destination:url AND NOT ISNULL l.settings:urls:_self:auto_sep">
-	<mvt:assign name="l.settings:instance:controls:submit_destination:url" value="l.settings:urls:_self:auto_sep" />
+	<mvt:assign name="l.instance_data:controls:submit_destination:url" value="l.settings:urls:_self:auto_sep" />
 
 	<mvt:comment>Optionally, Append Product List Parameters</mvt:comment>
 	<mvt:assign name="l.null" value="miva_splitstring( 'Search, Sort_By, Per_Page', ',', l.settings:instance:controls:submit_destination:params, 'trim' )" />
 	<mvt:foreach iterator="param" array="instance:controls:submit_destination:params">
 		<mvt:assign name="l.param_value" value="miva_variable_value( 'g.' $ l.settings:param )" />
 		<mvt:if expr="NOT ISNULL l.param_value">
-			<mvt:do file="g.Module_Feature_URI_UT" name="l.settings:instance:controls:submit_destination:url" value="URL_Append_Parameter( l.settings:instance:controls:submit_destination:url, l.settings:param, l.param_value )" />
+			<mvt:do file="g.Module_Feature_URI_UT" name="l.instance_data:controls:submit_destination:url" value="URL_Append_Parameter( l.instance_data:controls:submit_destination:url, l.settings:param, l.param_value )" />
 		</mvt:if>
 	</mvt:foreach>
 
@@ -37,12 +37,12 @@
 	<mvt:foreach iterator="facet" array="mmx_combination_facet:facets">
 		<mvt:assign name="l.facet_value" value="miva_variable_value( 'g.' $ l.settings:facet:code )" />
 		<mvt:if expr="NOT ISNULL l.facet_value">
-			<mvt:do file="g.Module_Feature_URI_UT" name="l.settings:instance:controls:submit_destination:url" value="URL_Append_Parameter( l.settings:instance:controls:submit_destination:url, l.settings:facet:code, l.facet_value )" />
+			<mvt:do file="g.Module_Feature_URI_UT" name="l.instance_data:controls:submit_destination:url" value="URL_Append_Parameter( l.instance_data:controls:submit_destination:url, l.settings:facet:code, l.facet_value )" />
 		</mvt:if>
 	</mvt:foreach>
 
-	<mvt:if expr="l.settings:instance:controls:submit_destination:url EQ l.settings:urls:_self:auto_sep">
-		<mvt:assign name="l.settings:instance:controls:submit_destination:url" value="''" />
+	<mvt:if expr="l.instance_data:controls:submit_destination:url EQ l.settings:urls:_self:auto_sep">
+		<mvt:assign name="l.instance_data:controls:submit_destination:url" value="''" />
 	</mvt:if>
 </mvt:if>
 
@@ -122,7 +122,12 @@
 	>
 		<mvt:comment>Init Script</mvt:comment>
 		<script type="application/json">
-			<mvt:eval expr="miva_json_encode( l.settings:instance, '' )" />
+			&mvt:instance:json;
+		</script>
+
+		<mvt:comment>Server Data</mvt:comment>
+		<script type="application/json">
+			<mvt:eval expr="miva_json_encode( l.instance_data, '' )" />
 		</script>
 
 		<mvt:comment>Slotted Content</mvt:comment>
@@ -213,22 +218,10 @@
 			</mvt:if>
 		</mvt:if>
 
-		<mvt:capture variable="l.theme_stylesheet"><mvt:miva output="off" />
-			<mvt:comment> Theme Buttons </mvt:comment>
-			<mvt:if expr="NOT ISNULL l.settings:instance:controls:submit_button:textsettings:fields:normal:button_theme:stylesheet">			<mvt:eval expr="l.settings:instance:controls:submit_button:textsettings:fields:normal:button_theme:stylesheet" />			</mvt:if>
-			<mvt:if expr="NOT ISNULL l.settings:instance:controls:reset_button:textsettings:fields:normal:button_theme:stylesheet">				<mvt:eval expr="l.settings:instance:controls:reset_button:textsettings:fields:normal:button_theme:stylesheet" />			</mvt:if>
-			<mvt:if expr="NOT ISNULL l.settings:instance:application:dialog_add_button:textsettings:fields:normal:button_theme:stylesheet">		<mvt:eval expr="l.settings:instance:application:dialog_add_button:textsettings:fields:normal:button_theme:stylesheet" />	</mvt:if>
-			<mvt:if expr="NOT ISNULL l.settings:instance:application:dialog_edit_button:textsettings:fields:normal:button_theme:stylesheet">	<mvt:eval expr="l.settings:instance:application:dialog_edit_button:textsettings:fields:normal:button_theme:stylesheet" />	</mvt:if>
-
-			<mvt:comment> Theme Typography </mvt:comment>
-			<mvt:if expr="NOT ISNULL l.settings:instance:controls:label_applied:textsettings:fields:normal:typography_theme:stylesheet">		<mvt:eval expr="l.settings:instance:controls:label_applied:textsettings:fields:normal:typography_theme:stylesheet" />		</mvt:if>
-			<mvt:if expr="NOT ISNULL l.settings:instance:controls:label_inactive:textsettings:fields:normal:typography_theme:stylesheet">		<mvt:eval expr="l.settings:instance:controls:label_inactive:textsettings:fields:normal:typography_theme:stylesheet" />		</mvt:if>
-			<mvt:if expr="NOT ISNULL l.settings:instance:application:label_applied:textsettings:fields:normal:typography_theme:stylesheet">		<mvt:eval expr="l.settings:instance:application:label_applied:textsettings:fields:normal:typography_theme:stylesheet" />	</mvt:if>
-		<mvt:miva output="on" compresswhitespace="on" /></mvt:capture>
-
-		<mvt:if expr="NOT ISNULL l.theme_stylesheet">
+		<mvt:comment>Theme Stylesheet</mvt:comment>
+		<mvt:if expr="NOT ISNULL l.settings:instance:all_theme_stylesheets">
 			<template data-theme-stylesheet>
-				<mvt:eval expr="l.theme_stylesheet" />
+				&mvt:instance:all_theme_stylesheets;
 			</template>
 		</mvt:if>
 	</mmx-combination-facet>

@@ -1,7 +1,7 @@
 /**
  * MMX / TAB LIST
  */
-class MMX_Tabs extends MMX_Element {
+window.MMX_Tabs ??= class MMX_Tabs extends MMX_Element {
 
 	static get props() {
 		return {};
@@ -11,6 +11,15 @@ class MMX_Tabs extends MMX_Element {
 	renderUniquely = true;
 
 	static instance = 0;
+
+	static #registry = new Set();
+
+	static {
+		window.addEventListener('hashchange', () => {
+			MMX_Tabs.#registry.forEach(tabs => tabs.#applyHash());
+		});
+	}
+
 	#instance;
 	#originalId;
 	#id;
@@ -29,6 +38,22 @@ class MMX_Tabs extends MMX_Element {
 		this.#instance = MMX_Tabs.instance;
 		this.#originalId = this.getAttribute('id');
 		this.#id = this.#originalId ?? `${this.nodeName.toLowerCase()}-${this.#instance}`;
+	}
+
+	connected() {
+		// Register before applying the hash so #firstOpenerOf() can find this element
+		MMX_Tabs.#registry.add(this);
+
+		// mmx-tab is defined after mmx-tabs, so its tabs are not focusable (no tabindex) until upgraded
+		customElements.whenDefined('mmx-tab').then(() => {
+			if (this.isConnected) {
+				this.#applyHash();
+			}
+		});
+	}
+
+	disconnected() {
+		MMX_Tabs.#registry.delete(this);
 	}
 
 	// Rendering
@@ -188,12 +213,141 @@ class MMX_Tabs extends MMX_Element {
 		this.#selectTab(tab);
 	}
 
-	#selectTab(tab) {
-		this.#setSelectedTab(tab);
-		tab.focus();
-		tab.scrollIntoView({
-			behavior: 'smooth'
+	#selectTab(tab, {focus = true, scrollIntoView = true} = {}) {
+		// The tab:selected listener sets the selected tab; dispatchEvent() is synchronous, so it is selected before it is focused
+		this.#notifyTabSelected(tab);
+
+		if (focus) {
+			tab.focus({preventScroll: !scrollIntoView});
+		}
+
+		if (scrollIntoView) {
+			tab.scrollIntoView({
+				behavior: 'smooth'
+			});
+		}
+	}
+
+	#notifyTabSelected(tab) {
+		tab.dispatchEvent(new CustomEvent('tab:selected', {
+			bubbles: true,
+			composed: true,
+			detail: {
+				tab
+			}
+		}));
+	}
+
+	// Open Tab: public API and identifier resolution
+	static openTab(identifier, {focus = false, scrollIntoView = false} = {}) {
+		if (identifier?.localName === 'mmx-tab') {
+			const owner = identifier.parentElement;
+			const tab = owner instanceof MMX_Tabs ? owner.openTab(identifier, {focus, scrollIntoView}) : undefined;
+
+			return tab ? [tab] : [];
+		}
+
+		if (typeof identifier !== 'string') {
+			return [];
+		}
+
+		const openedTabs = [];
+
+		MMX_Tabs.#registry.forEach(tabs => {
+			// Only the first opened tab receives focus / scroll
+			const options = openedTabs.length ? {} : {focus, scrollIntoView};
+			const tab = tabs.openTab(identifier, options);
+
+			if (tab) {
+				openedTabs.push(tab);
+			}
 		});
+
+		return openedTabs;
+	}
+
+	openTab(identifier, {focus = false, scrollIntoView = false} = {}) {
+		const tab = this.#resolveTab(identifier);
+
+		if (!tab) {
+			return undefined;
+		}
+
+		this.#selectTab(tab, {focus, scrollIntoView});
+
+		return tab;
+	}
+
+	// MMX.slugify() matches MivaScript (case and edge hyphens preserved); tabs compare case-insensitively without edge hyphens
+	static #slug(value) {
+		return MMX.slugify(String(value ?? '').trim()).replace(/^-+|-+$/g, '').toLowerCase();
+	}
+
+	// Hash: parses the tab and tab-focus parameters (tab-focus also opens its tab, as the highest priority slug)
+	static #parseHash() {
+		const params = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+		const focus = MMX_Tabs.#slug(params.get('tab-focus') ?? '');
+		const tabSlugs = MMX.splitString(params.get('tab') ?? '').map(value => MMX_Tabs.#slug(value));
+
+		return {
+			slugs: [focus, ...tabSlugs].filter(Boolean),
+			focus
+		};
+	}
+
+	// List order is priority; unmatched slugs are ignored
+	#hashTab(slugs) {
+		for (const slug of slugs) {
+			const tab = this.#findTabBySlug(slug);
+
+			if (tab) {
+				return tab;
+			}
+		}
+
+		return undefined;
+	}
+
+	#applyHash() {
+		const {slugs, focus} = MMX_Tabs.#parseHash();
+		const tab = this.#hashTab(slugs);
+
+		if (!tab) {
+			return;
+		}
+
+		// The focus slug only applies to a tab that the tab list actually opened
+		const shouldFocus = Boolean(focus) && this.#tabSlug(tab) === focus && this.#firstOpenerOf(focus, slugs);
+
+		this.openTab(tab, {focus: shouldFocus, scrollIntoView: shouldFocus});
+	}
+
+	// Duplicate slugs across elements: only the first one in registry order takes focus
+	#firstOpenerOf(slug, slugs) {
+		const opener = Array.from(MMX_Tabs.#registry).find(tabs => {
+			const tab = tabs.#hashTab(slugs);
+			return tab && tabs.#tabSlug(tab) === slug;
+		});
+
+		return opener === this;
+	}
+
+	#resolveTab(identifier) {
+		const tabs = Array.from(this.#tabs());
+
+		if (identifier?.localName === 'mmx-tab') {
+			return tabs.includes(identifier) ? identifier : undefined;
+		}
+
+		if (Number.isInteger(identifier) && identifier >= 0) {
+			return tabs.at(identifier);
+		}
+
+		if (typeof identifier === 'string') {
+			return this.#findTabBySlug(MMX_Tabs.#slug(identifier));
+		}
+
+		return undefined;
 	}
 
 	revealElement(element) {
@@ -213,6 +367,14 @@ class MMX_Tabs extends MMX_Element {
 		return this.querySelectorAll(':scope > mmx-tab');
 	}
 
+	#tabSlug(tab) {
+		return MMX_Tabs.#slug(tab.textContent);
+	}
+
+	#findTabBySlug(slug) {
+		return Array.from(this.#tabs()).find(tab => this.#tabSlug(tab) === slug);
+	}
+
 	#tabPanels() {
 		return this.querySelectorAll(':scope > mmx-tab-panel');
 	}
@@ -220,7 +382,7 @@ class MMX_Tabs extends MMX_Element {
 	#selectedTab() {
 		return this.querySelector(':scope > mmx-tab[data-selected="true"]') ?? this.querySelector(':scope > mmx-tab');
 	}
-}
+};
 
 if (!customElements.get('mmx-tabs')) {
 	customElements.define('mmx-tabs', MMX_Tabs);
@@ -229,7 +391,7 @@ if (!customElements.get('mmx-tabs')) {
 /**
  * MMX / TAB
  */
-class MMX_Tab extends MMX_Element {
+window.MMX_Tab ??= class MMX_Tab extends MMX_Element {
 
 	static get props() {
 		return {};
@@ -273,7 +435,7 @@ class MMX_Tab extends MMX_Element {
 			}
 		}));
 	}
-}
+};
 
 if (!customElements.get('mmx-tab')) {
 	customElements.define('mmx-tab', MMX_Tab);
@@ -282,7 +444,7 @@ if (!customElements.get('mmx-tab')) {
 /**
  * MMX / TAB PANEL
  */
-class MMX_TabPanel extends MMX_Element {
+window.MMX_TabPanel ??= class MMX_TabPanel extends MMX_Element {
 
 	static get props() {
 		return {};
@@ -303,7 +465,7 @@ class MMX_TabPanel extends MMX_Element {
 			</div>
 		`;
 	}
-}
+};
 
 if (!customElements.get('mmx-tab-panel')) {
 	customElements.define('mmx-tab-panel', MMX_TabPanel);

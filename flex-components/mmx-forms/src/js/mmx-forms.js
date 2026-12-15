@@ -1,4 +1,4 @@
-class MMX_FormValidator {
+window.MMX_FormValidator ??= class MMX_FormValidator {
 	// Properties
 	#forms;
 	#formSelector = '[data-mmx-form-validator]';
@@ -209,11 +209,11 @@ class MMX_FormValidator {
 	#findElementField(element) {
 		return element?.closest?.(this.#fieldSelector);
 	}
-}
+};
 
 MMX_FormValidator.autoInit();
 
-class MMX_FormInputAutoHeight {
+window.MMX_FormInputAutoHeight ??= class MMX_FormInputAutoHeight {
 	#inputs;
 	#selector = '[data-mmx-form-input-auto-height]';
 
@@ -269,11 +269,11 @@ class MMX_FormInputAutoHeight {
 		const inputStyle = getComputedStyle(input);
 		input.style.height = (input.scrollHeight + parseFloat(inputStyle.borderTopWidth) + parseFloat(inputStyle.borderBottomWidth))  + 'px';
 	}
-}
+};
 
 MMX_FormInputAutoHeight.autoInit();
 
-class MMX_FormInputRange extends MMX_Element {
+window.MMX_FormInputRange ??= class MMX_FormInputRange extends MMX_Element {
 	static formAssociated = true;
 
 	static get props () {
@@ -644,13 +644,13 @@ class MMX_FormInputRange extends MMX_Element {
 	#formatValue(value = '') {
 		return window[this.getPropValue('formatter')]?.(value, this.getPropValue('format-rounding')) ?? value;
 	}
-}
+};
 
 if (!customElements.get('mmx-form-input-range')) {
 	customElements.define('mmx-form-input-range', MMX_FormInputRange);
 }
 
-class MMX_FormInputQuantity extends MMX_Element {
+window.MMX_FormInputQuantity ??= class MMX_FormInputQuantity extends MMX_Element {
 	static formAssociated = true;
 
 	static get props () {
@@ -884,13 +884,13 @@ class MMX_FormInputQuantity extends MMX_Element {
 		this.#decreaseButton().disabled = this.disabled || Number(this.value) === Number(this.min);
 		this.#increaseButton().disabled = this.disabled || Number(this.value) === Number(this.max);
 	}
-}
+};
 
 if (!customElements.get('mmx-form-input-quantity')) {
 	customElements.define('mmx-form-input-quantity', MMX_FormInputQuantity);
 }
 
-class MMX_Combobox extends MMX_Element {
+window.MMX_Combobox ??= class MMX_Combobox extends MMX_Element {
 	#value = '';
 	#dispatchedValue = '';
 	#option = {};
@@ -1590,7 +1590,7 @@ class MMX_Combobox extends MMX_Element {
 		element.style.left = (anchorRect.left - rootRect.left) + 'px';
 		element.style.width = (anchorRect.width) + 'px';
 	}
-}
+};
 
 if (!customElements.get('mmx-combobox')) {
 	customElements.define('mmx-combobox', MMX_Combobox);

@@ -1,4 +1,4 @@
-class MMX_Accordion extends MMX_Element {
+window.MMX_Accordion ??= class MMX_Accordion extends MMX_Element {
 	static get props() {
 		return {
 		};
@@ -65,7 +65,7 @@ class MMX_Accordion extends MMX_Element {
 
 		details.open = true;
 	}
-}
+};
 
 if (!customElements.get('mmx-accordion')) {
 	customElements.define('mmx-accordion', MMX_Accordion);

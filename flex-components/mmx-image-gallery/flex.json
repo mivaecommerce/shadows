@@ -2,7 +2,7 @@
 	"code": "mmx-image-gallery",
 	"name": "MMX Image Gallery",
 	"type": "library",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-image-gallery",
 	"scripts": [
@@ -16,7 +16,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-6BrUtRsy1jkgpHw9CMdZW+/p/JWE+6wXOzJrVKAUoqg= sha384-wzgpXuTldB9Cj8wN55kbLcAbQElMa7RFBQREDbun6xd4ffldqut3HUGou+RA0X0o sha512-F8ywSG7I0+reK0Lp15Lr+LfXhimXYs2+BlyXWPF47fs6A89mXW19aeElaS+6Vj6gMTq0MmnFiWIMXxwRSUQYsg=="
+					"value": "sha256-0ielW5jwuO2SM+OsRtLZkwssrGVbH6D93B3jH14fGR8= sha384-R1y3QbG4kSXIzOe6nhPDFm1tn3eTWhKXc96b+ivS4scBDNiHWmuXrTt2OuNlyFxM sha512-/QA7j9nzrsDPNPsQcs/2JmOZxhCdkZtz/0wBGshGZyXhN66XFI9yzx5zcaVv5bdY0FXlrmMjMXBM2orSVtX4KA=="
 				},
 				{
 					"name": "crossorigin",
@@ -58,8 +58,9 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01",
-		"mmx-hero": "=26.03.01",
-		"mmx-hero-slider": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02",
+		"mmx-hero": "=26.03.02",
+		"mmx-hero-slider": "=26.03.02"
 	}
 }

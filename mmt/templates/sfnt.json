@@ -5,8 +5,8 @@
             "item_code": "hero",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "content_theme": {
@@ -114,7 +114,7 @@
                                         "visible": 0
                                     },
                                     "heading_tag": {
-                                        "visible": 0
+                                        "value": "h1"
                                     },
                                     "typography_theme": {
                                         "code": "display-3",
@@ -173,8 +173,8 @@
             "item_code": "hero-2",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "content_theme": {
@@ -283,9 +283,6 @@
                                     "heading_style": {
                                         "visible": 0
                                     },
-                                    "heading_tag": {
-                                        "visible": 0
-                                    },
                                     "typography_theme": {
                                         "code": "title-1",
                                         "theme_mode": 1
@@ -342,8 +339,8 @@
             "item_code": "product-carousel",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "initial_display": {
@@ -467,9 +464,6 @@
                                     "heading_style": {
                                         "visible": 0
                                     },
-                                    "heading_tag": {
-                                        "visible": 0
-                                    },
                                     "typography_theme": {
                                         "code": "title-1",
                                         "theme_mode": 1
@@ -530,8 +524,8 @@
             "item_code": "six-across",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "content_theme": {
@@ -804,8 +798,8 @@
             "item_code": "text-banner",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "content_theme": {
@@ -900,9 +894,6 @@
                                     "heading_style": {
                                         "visible": 0
                                     },
-                                    "heading_tag": {
-                                        "visible": 0
-                                    },
                                     "typography_theme": {
                                         "code": "title-4",
                                         "theme_mode": 1
@@ -922,8 +913,8 @@
             "item_code": "text-banner-2",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "content_theme": {
@@ -1013,9 +1004,6 @@
                                     "heading_style": {
                                         "visible": 0
                                     },
-                                    "heading_tag": {
-                                        "visible": 0
-                                    },
                                     "typography_theme": {
                                         "code": "title-4",
                                         "theme_mode": 1
@@ -1036,8 +1024,8 @@
             "item_code": "text-banner-3",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "content_theme": {
@@ -1127,9 +1115,6 @@
                                     "heading_style": {
                                         "visible": 0
                                     },
-                                    "heading_tag": {
-                                        "visible": 0
-                                    },
                                     "typography_theme": {
                                         "code": "title-1",
                                         "theme_mode": 1
@@ -1150,8 +1135,8 @@
             "item_code": "three-across",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "content_theme": {
@@ -1376,8 +1361,8 @@
             "item_code": "two-across",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "content_theme": {

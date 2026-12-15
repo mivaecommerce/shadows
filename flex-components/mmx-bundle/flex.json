@@ -1,0 +1,124 @@
+{
+	"code": "mmx-bundle",
+	"name": "MMX Bundle",
+	"type": "library",
+	"version": "26.03.02",
+	"managed": true,
+	"resourcegroup_code": "mmx-bundle",
+	"initialization_template": "src/templates/init.mvt",
+	"scripts": [
+		{
+			"filepath": "src/js/mmx-bundle.js",
+			"resource_code": "mmx-bundle",
+			"attributes": [
+				{
+					"name": "type",
+					"value": "text/javascript"
+				},
+				{
+					"name": "integrity",
+					"value": "sha256-elDNB2wIIkjWo1hAjUlphdvSIkYsCFpWNG4upiTFCxU= sha384-6/Nr/EUKE3FRXXMN649BH10uxJE3MDdTmunh6vUJigMEuyPORd9kPaROVvyRnPZK sha512-+9QKO8vOrklGR6oK9LvzbliFP4EhafJ+/Knr3JWdOsmILcPMHkjzACufesXokqfxR9q5RgBuA2TDB3Mf6zFcEQ=="
+				},
+				{
+					"name": "crossorigin",
+					"value": "anonymous"
+				}
+			]
+		}
+	],
+	"styles": [
+		{
+			"filepath": "src/css/mmx-bundle-light.css",
+			"resource_code": "mmx-bundle-light",
+			"attributes": [
+				{
+					"name": "type",
+					"value": "text/css"
+				},
+				{
+					"name": "rel",
+					"value": "stylesheet"
+				},
+				{
+					"name": "data-mmx-resource-type",
+					"value": "adoptable"
+				},
+				{
+					"name": "integrity",
+					"value": "sha256-5dsXM3a/edpGv4SyL1ztNGGHh1fIt1IEAFKvrdZxh14= sha384-vHYzh45elunUlIwN4MYmEnxwUvv9sQtZfnpdr/prwe4aQjtptbczKSo7Qr+gjTgi sha512-QU40PWDGfcQCwHS+EkaGD7NV1c4u4+T08WFU8MZuNLNR2eCtOpjXrumusrTbxy8YMf4ej4mpVHKT6Z2HqdL3yw=="
+				},
+				{
+					"name": "crossorigin",
+					"value": "anonymous"
+				}
+			]
+		},
+		{
+			"filepath": "src/css/mmx-bundle.css",
+			"resource_code": "mmx-bundle",
+			"attributes": [
+				{
+					"name": "type",
+					"value": "text/css"
+				},
+				{
+					"name": "rel",
+					"value": "preload"
+				},
+				{
+					"name": "as",
+					"value": "style"
+				},
+				{
+					"name": "data-mmx-resource-type",
+					"value": "adoptable"
+				},
+				{
+					"name": "integrity",
+					"value": "sha256-jirbVPWm5syj9oW9d44v1NvP9ec5vcNT0WSZgaki0NI= sha384-8SXtNwh++QYdJ4Hqh0kek9QQtdIGxz2sc8WeE/Wm90EpfY/y3kaDD9luuiot33B0 sha512-a1DEBEKtW5+GF/HSKv0rehCwwF7SBKam4KusucY8nZf+7dZcF7hD/dWKb34dp8SvZiWNUmqnhcHN3vXO+fhEPg=="
+				},
+				{
+					"name": "crossorigin",
+					"value": "anonymous"
+				}
+			]
+		}
+	],
+	"depends": {
+		"mmx-base": "=26.03.02"
+	},
+	"conflicts": {
+		"mmx-accordion": "<26.03.02",
+		"mmx-button": "<26.03.02",
+		"mmx-card": "<26.03.02",
+		"mmx-category-carousel": "<26.03.02",
+		"mmx-category-list": "<26.03.02",
+		"mmx-combination-facet": "<26.03.02",
+		"mmx-contact-form": "<26.03.02",
+		"mmx-csv": "<26.03.02",
+		"mmx-dialog": "<26.03.02",
+		"mmx-featured-product": "<26.03.02",
+		"mmx-forms": "<26.03.02",
+		"mmx-hero": "<26.03.02",
+		"mmx-hero-slider": "<26.03.02",
+		"mmx-icons": "<26.03.02",
+		"mmx-image-across": "<26.03.02",
+		"mmx-image-and-text": "<26.03.02",
+		"mmx-image-gallery": "<26.03.02",
+		"mmx-messages": "<26.03.02",
+		"mmx-product-carousel": "<26.03.02",
+		"mmx-product-details": "<26.03.02",
+		"mmx-product-fitment-list": "<26.03.02",
+		"mmx-product-list": "<26.03.02",
+		"mmx-product-waitlist": "<26.03.02",
+		"mmx-quick-order": "<26.03.02",
+		"mmx-rating": "<26.03.02",
+		"mmx-tabs": "<26.03.02",
+		"mmx-text": "<26.03.02",
+		"mmx-text-area": "<26.03.02",
+		"mmx-text-banner": "<26.03.02",
+		"mmx-text-editor": "<26.03.02",
+		"mmx-video": "<26.03.02",
+		"mmx-wishlist": "<26.03.02"
+	}
+}

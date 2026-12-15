@@ -2,7 +2,7 @@
 	"code": "mmx-card",
 	"name": "MMX Card",
 	"type": "library",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-card",
 	"scripts": [
@@ -16,7 +16,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-xE2L0Lpdoz1Gq3KdHWOsqlCHM9+/jnMCT115mKBs5GQ= sha384-IYOsq5bTzr9dS6Q+FmYaxSu/YZXFMK19GzsmtcHNFBwoqBpHbfppfk4pJUYtyJEw sha512-OucIaoDr8O1DN9spHWHf3PESitAxPhmN/09y3hG6cZyxjOELmkA1n0H2flWJhzxNvK/OD37euiFsZr72c1NeXw=="
+					"value": "sha256-VtncPFrdUFputYCKU6kJrokMC6nL8cUDupDDL9DltTU= sha384-8yFkkpTiGvkpCG3CpNA0a4Oaa+HxAp8P5em1GAJ8emYWYBtzCAGVOjFBii4D+1sc sha512-I6i1YhDSoIZE3soJgOc46s62Qw5J7R/BkeDoEOy7D3t3q0+AFOdgf8KP95ujA94OnqVO/hELC2gDkXxJDztkDg=="
 				},
 				{
 					"name": "crossorigin",
@@ -48,7 +48,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-Vbmq5ROv+VY3nZXwWQNPaiZWHpoN1QW4Cs7werIM/4c= sha384-9+nVnEhFXE0X39871GtjiX8cxxZryF5hND9bkfhwcj/YCYXZIQZvNpgpkw2XYMFi sha512-8QwQvHFZCZbx+q8RF27Ozh0OLg7Ps6RvYNhmX2wxs0usbzfgiqVP7lOHf9sONeEJvbxu3AZd0Q5A8SVJqGV7DQ=="
+					"value": "sha256-cNG2CEVYTlEGGDwA8FlJiYQpLIxZvurvRFUR4wA3/9U= sha384-ErDCdy6IjcF9f/Oe7ovMMtKWhN6aMVQ1x8NOZSySTVAr1g7Jv+GZaMA9FHPt9NR+ sha512-zYhgUzMC1tu5MfK+e2OmSx3O6OCg2ac7lJV//DHtAHC3pP2eIxCZH3ScJGGPgJ+0X2E8Ozw1wdbv7n/2+yI18A=="
 				},
 				{
 					"name": "crossorigin",
@@ -58,16 +58,17 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01",
-		"mmx-button": "=26.03.01",
-		"mmx-dialog": "=26.03.01",
-		"mmx-featured-product": "=26.03.01",
-		"mmx-forms": "=26.03.01",
-		"mmx-hero": "=26.03.01",
-		"mmx-hero-slider": "=26.03.01",
-		"mmx-icons": "=26.03.01",
-		"mmx-messages": "=26.03.01",
-		"mmx-text": "=26.03.01",
-		"mmx-wishlist": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02",
+		"mmx-button": "=26.03.02",
+		"mmx-dialog": "=26.03.02",
+		"mmx-featured-product": "=26.03.02",
+		"mmx-forms": "=26.03.02",
+		"mmx-hero": "=26.03.02",
+		"mmx-hero-slider": "=26.03.02",
+		"mmx-icons": "=26.03.02",
+		"mmx-messages": "=26.03.02",
+		"mmx-text": "=26.03.02",
+		"mmx-wishlist": "=26.03.02"
 	}
 }

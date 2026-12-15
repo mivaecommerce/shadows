@@ -1,4 +1,4 @@
-class MMX_AtwlButton extends MMX_Element {
+window.MMX_AtwlButton ??= class MMX_AtwlButton extends MMX_Element {
 	static get props() {
 		return {
 			'product-code': {
@@ -99,13 +99,13 @@ class MMX_AtwlButton extends MMX_Element {
 	setAdded(added = true) {
 		this.setAttribute('data-added', MMX.isTruthy(added) ? true : false);
 	}
-}
+};
 
 if (!customElements.get('mmx-atwl-button')) {
 	customElements.define('mmx-atwl-button', MMX_AtwlButton);
 }
 
-class MMX_AtwlDialog extends MMX_Element {
+window.MMX_AtwlDialog ??= class MMX_AtwlDialog extends MMX_Element {
 	#productCode = null;
 	#settings = null;
 	#button = null;
@@ -900,7 +900,7 @@ class MMX_AtwlDialog extends MMX_Element {
 		button.disabled = false;
 		button.textContent = button.dataset.originalText;
 	}
-}
+};
 
 if (!customElements.get('mmx-atwl-dialog')) {
 	customElements.define('mmx-atwl-dialog', MMX_AtwlDialog);

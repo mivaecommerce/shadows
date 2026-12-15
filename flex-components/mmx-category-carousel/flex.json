@@ -2,11 +2,11 @@
 	"code": "mmx-category-carousel",
 	"name": "Category Carousel",
 	"type": "component",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-category-carousel",
 	"category": "category-carousel",
-	"output_minimal_json": false,
+	"output_minimal_json": true,
 	"description": "## Category Carousel\nA horizontally scrollable section that displays product categories. This component encourages customers to visually browse and explore different product categories without navigating away from the page.",
 	"preview_component_selector": "[data-page-code=\"%page_code%\"][data-flex-component=\"%component_code%\"][data-flex-item=\"%element_code%\"]",
 	"sample_data_types": [
@@ -236,16 +236,7 @@
 								"pseudoclasses": [
 									"normal"
 								],
-								"type": "select",
-								"visibility_conditions": {
-									"normal": {
-										"typography_theme": {
-											"theme_mode": [
-												0
-											]
-										}
-									}
-								}
+								"type": "select"
 							}
 						]
 					},
@@ -941,7 +932,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-EwnE+9y12NKqxRM2YoL0FuPKMhrOZiI2x7z4YVLPDzQ= sha384-Xszr9gI8QlD7+Vakh/kmYtjv7WUdFrgraYjqzPlgeaUXgqQ/xH2zdRVBI0xp85sU sha512-DgOqvAQWfz6x4pRqVvtePQoZXvz70pIv0bHQ4UoMrjvkMPFx2uNtvrq/jAfjzOUEbbZGC6u1aGKDEl1PxndTrA=="
+					"value": "sha256-J9YMZ4GZ8+a0fXJTPBc+IihSkhRA8J9YqYu5co1pyk0= sha384-mFv+cFhDXKkElZwmXw/OUseawziQL4oqMKhFJz9zQy8t4LWqB+Pdm450qEVBB6Ta sha512-7GjM3aiqSs4vhl/UYp8vrQldPEYNZKcoQql3jqtxf4XoKGbCeCkuscLmwG3I96C0pHoz/jtRJ328QkitiL7Zsg=="
 				},
 				{
 					"name": "crossorigin",
@@ -951,10 +942,11 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01",
-		"mmx-button": "=26.03.01",
-		"mmx-hero": "=26.03.01",
-		"mmx-hero-slider": "=26.03.01",
-		"mmx-text": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02",
+		"mmx-button": "=26.03.02",
+		"mmx-hero": "=26.03.02",
+		"mmx-hero-slider": "=26.03.02",
+		"mmx-text": "=26.03.02"
 	}
 }

@@ -2,7 +2,7 @@
  * MMX / Rating
  */
 
-class MMX_Rating extends MMX_Element {
+window.MMX_Rating ??= class MMX_Rating extends MMX_Element {
 
 	static get props() {
 		return {
@@ -156,7 +156,7 @@ class MMX_Rating extends MMX_Element {
 			</span>
 		`;
 	}
-}
+};
 
 if (!customElements.get('mmx-rating')) {
 	customElements.define('mmx-rating', MMX_Rating);
@@ -166,7 +166,7 @@ if (!customElements.get('mmx-rating')) {
  * MMX / Rating Input
  */
 
-class MMX_RatingInput extends MMX_Rating {
+window.MMX_RatingInput ??= class MMX_RatingInput extends MMX_Rating {
 
 	static formAssociated = true;
 
@@ -284,7 +284,7 @@ class MMX_RatingInput extends MMX_Rating {
 
 		this.setValidity({}, '');
 	}
-}
+};
 
 if (!customElements.get('mmx-rating-input')) {
 	customElements.define('mmx-rating-input', MMX_RatingInput);
@@ -294,7 +294,7 @@ if (!customElements.get('mmx-rating-input')) {
  * MMX / Rating Form
  */
 
-class MMX_RatingForm extends MMX_Element {
+window.MMX_RatingForm ??= class MMX_RatingForm extends MMX_Element {
 
 	static get props() {
 		return {};
@@ -387,6 +387,7 @@ class MMX_RatingForm extends MMX_Element {
 		heading.value = MMX.coerceString(heading.value, {fallback: 'Write a Review'});
 
 		return this.renderTextProperty(heading, {
+			prefix: 'heading_',
 			className: 'dialog-heading',
 			defaultStyle: 'title-4',
 			defaultTag: 'p'
@@ -896,7 +897,7 @@ class MMX_RatingForm extends MMX_Element {
 			content: MMX.encodeEntities(text)
 		});
 	}
-}
+};
 
 if (!customElements.get('mmx-rating-form')) {
 	customElements.define('mmx-rating-form', MMX_RatingForm);
@@ -906,7 +907,7 @@ if (!customElements.get('mmx-rating-form')) {
  * MMX / Rating Reviews
  */
 
-class MMX_RatingReviews extends MMX_Element {
+window.MMX_RatingReviews ??= class MMX_RatingReviews extends MMX_Element {
 
 	static get props() {
 		return {};
@@ -1098,6 +1099,7 @@ class MMX_RatingReviews extends MMX_Element {
 		return /*html*/`
 			<div part="heading" class="mmx-rating-reviews__heading">
 				${this.renderTextProperty(heading, {
+					prefix: 'heading_',
 					className: 'heading',
 					defaultStyle: 'title-4',
 					defaultTag: 'p'
@@ -1457,7 +1459,7 @@ class MMX_RatingReviews extends MMX_Element {
 		this.#offset = 0;
 		this.#load();
 	}
-}
+};
 
 if (!customElements.get('mmx-rating-reviews')) {
 	customElements.define('mmx-rating-reviews', MMX_RatingReviews);

@@ -5,8 +5,8 @@
             "item_code": "product-details",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "form_name": {
@@ -29,10 +29,11 @@
                     },
                     "structured_data": {
                         "fragment": {
-                            "visible": 0
+                            "value": "json_ld",
+                            "visible": 1
                         },
                         "mode": {
-                            "value": "auto"
+                            "value": "fragment"
                         }
                     },
                     "update_url_with_variant_id": {
@@ -3915,8 +3916,8 @@
             "item_code": "related-products",
             "settings": {
                 "_flex": {
-                    "flex_version": 26.03,
-                    "settings_version": "26.03.01"
+                    "flex_version": 26.0302,
+                    "settings_version": "26.03.02"
                 },
                 "advanced": {
                     "empty_results_message": {
@@ -3953,10 +3954,11 @@
                     },
                     "structured_data": {
                         "fragment": {
-                            "visible": 0
+                            "value": "json_ld",
+                            "visible": 1
                         },
                         "mode": {
-                            "value": "auto"
+                            "value": "fragment"
                         }
                     }
                 },
@@ -4386,7 +4388,7 @@
                                         "visible": 0
                                     },
                                     "heading_tag": {
-                                        "visible": 0
+                                        "value": "h2"
                                     },
                                     "typography_theme": {
                                         "code": "title-3",

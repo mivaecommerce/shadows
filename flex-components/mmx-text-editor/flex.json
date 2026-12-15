@@ -2,7 +2,7 @@
 	"code": "mmx-text-editor",
 	"name": "Rich Text Editor",
 	"type": "component",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-text-editor",
 	"category": "text-editor",
@@ -83,7 +83,6 @@
 	"instance_template": "src/templates/instance.mvt",
 	"preview": "src/images/preview.svg",
 	"detailed_preview": "src/images/detailed_preview.svg",
-	"initialization_template": "src/templates/init.mvt",
 	"scripts": [
 		{
 			"filepath": "src/js/mmx-text-editor.js",
@@ -95,7 +94,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-TyIaR6RrMD66RRhkp7e9g+Gu2iNoRYtAxbF/w0xwY5s= sha384-mu4sVsE6BaApgIRQwxuiFGIyDWx4t/uciysCXm/p2z/cFnnzzdCCoIa7s28KtI4i sha512-vE9KS8FcYOcEjI+vd6kHweo0UYyY7fzcvPDWZQTLDwH5yRoBfFPOkHhozhnhTLv+gZYjAcXoLXOWuJK0Leepjw=="
+					"value": "sha256-2Z+e9pfEx9zSUBBrCeTCnb7U7JMC3lf+buqZ+F/YnfA= sha384-ZSOXmpfsl5TWKCfAhFXgvbFGIoFyxJzi61havv35xWcKPNzbHp559DA0du+zw5hJ sha512-h3Wt+FGY+P40QfjJAEj7FQWyP2Fkt4McMUnK7IYVQCaBdQvg3yqLpIdfsb3bqEJHuXVmRFi3nIffojb01TiR3w=="
 				},
 				{
 					"name": "crossorigin",
@@ -137,6 +136,7 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02"
 	}
 }

@@ -1,7 +1,7 @@
 /**
  * MMX / IMAGE AND TEXT
  */
-class MMX_ImageAndText extends MMX_Hero {
+window.MMX_ImageAndText ??= class MMX_ImageAndText extends MMX_Hero {
 
 	static get props() {
 		return MMX_ImageAndText.reduceProps(MMX.copy(MMX_Hero.props));
@@ -51,7 +51,7 @@ class MMX_ImageAndText extends MMX_Hero {
 			'data-button-theme-class': this.data?.content?.settings?.enabled && this.data?.content?.button?.settings?.enabled ? this.data?.content?.button?.button_text?.textsettings?.fields?.normal?.button_theme?.classname : undefined
 		});
 	}
-}
+};
 
 if (!customElements.get('mmx-image-and-text')) {
 	customElements.define('mmx-image-and-text', MMX_ImageAndText);

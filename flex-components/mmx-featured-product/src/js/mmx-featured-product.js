@@ -1,7 +1,7 @@
 /**
  * MMX / FEATURED PRODUCT
  */
-class MMX_FeaturedProduct extends MMX_Element {
+window.MMX_FeaturedProduct ??= class MMX_FeaturedProduct extends MMX_Element {
 
 	static get props() {
 		return {
@@ -337,7 +337,7 @@ class MMX_FeaturedProduct extends MMX_Element {
 		};
 	}
 
-	styleResourceCodes = ['mmx-base', 'mmx-button', 'mmx-forms', 'mmx-hero', 'mmx-hero-slider', 'mmx-featured-product'];
+	styleResourceCodes = ['mmx-base', 'mmx-forms', 'mmx-button', 'mmx-hero', 'mmx-hero-slider', 'mmx-featured-product'];
 	#buttonEnabled = true;
 	#styleRules = [];
 	renderUniquely = true;
@@ -725,7 +725,7 @@ class MMX_FeaturedProduct extends MMX_Element {
 	}
 
 	renderProductSku() {
-		if (!this.getPropValue('show-product-sku') || !this.product.sku.length) {
+		if (!this.getPropValue('show-product-sku') || MMX.valueIsEmpty(this.product?.sku)) {
 			return '';
 		}
 
@@ -900,7 +900,7 @@ class MMX_FeaturedProduct extends MMX_Element {
 		return /*html*/`
 			${this.renderProductContentAttributeCommon(attribute, index, template)}
 			<div part="product-attribute" class="mmx-featured-product__product-attribute">
-				<label class="mmx-featured-product__product-attribute-label ${MMX.encodeEntities(required)}" for="${MMX.encodeEntities(attribute_id)}" title="${MMX.encodeEntities(attribute.prompt)}">${attribute.prompt}</label>
+				<label class="mmx-featured-product__product-attribute-label ${MMX.encodeEntities(required)}" for="${MMX.encodeEntities(attribute_id)}">${attribute.prompt}</label>
 				<input id="${MMX.encodeEntities(attribute_id)}" class="mmx-featured-product__product-attribute-input mmx-form-input" data-attribute="${MMX.encodeEntities(attribute.code)}" data-option-price="${MMX.encodeEntities(attribute.price)}" data-regular-price="" type="text" name="Product_Attributes[${MMX.encodeEntities(index)}]:value" value="${MMX.encodeEntities(attribute.value ?? '')}" placeholder="" ${required} />
 			</div>
 		`;
@@ -913,7 +913,7 @@ class MMX_FeaturedProduct extends MMX_Element {
 		return /*html*/`
 			${this.renderProductContentAttributeCommon(attribute, index, template)}
 			<div part="product-attribute" class="mmx-featured-product__product-attribute">
-				<label class="mmx-featured-product__product-attribute-label ${MMX.encodeEntities(required)}" for="${MMX.encodeEntities(attribute_id)}" title="${MMX.encodeEntities(attribute.prompt)}">${attribute.prompt}</label>
+				<label class="mmx-featured-product__product-attribute-label ${MMX.encodeEntities(required)}" for="${MMX.encodeEntities(attribute_id)}">${attribute.prompt}</label>
 				<textarea id="${MMX.encodeEntities(attribute_id)}" class="mmx-featured-product__product-attribute-textarea mmx-form-textarea" data-attribute="${MMX.encodeEntities(attribute.code)}" data-option-price="${MMX.encodeEntities(attribute.price)}" data-regular-price="" name="Product_Attributes[${MMX.encodeEntities(index)}]:value" placeholder="" ${required}>${MMX.encodeEntities(attribute.value ?? '')}</textarea>
 			</div>
 		`;
@@ -927,7 +927,7 @@ class MMX_FeaturedProduct extends MMX_Element {
 		return /*html*/`
 			${this.renderProductContentAttributeCommon(attribute, index, template)}
 			<div part="product-attribute" class="mmx-featured-product__product-attribute${displayModifierClass}"${this.#buildAttributeStyleAttr(attribute)}>
-				<span class="mmx-featured-product__product-attribute-label ${MMX.encodeEntities(required)}" title="${MMX.encodeEntities(attribute.prompt)}">${attribute.prompt}</span>
+				<span class="mmx-featured-product__product-attribute-label ${MMX.encodeEntities(required)}">${attribute.prompt}</span>
 				<fieldset class="mmx-form-fieldset">
 					${attribute.options.map(option => this.renderProductContentAttributeRadioOption(attribute, index, option)).join('')}
 				</fieldset>
@@ -986,7 +986,7 @@ class MMX_FeaturedProduct extends MMX_Element {
 		return /*html*/`
 			${this.renderProductContentAttributeCommon(attribute, index, template)}
 			<div part="product-attribute" class="mmx-featured-product__product-attribute"${this.#buildAttributeStyleAttr(attribute)}>
-				<label class="mmx-featured-product__product-attribute-label ${MMX.encodeEntities(required)}" for="${MMX.encodeEntities(attribute_id)}" title="${MMX.encodeEntities(attribute.prompt)}">${attribute.prompt}</label>
+				<label class="mmx-featured-product__product-attribute-label ${MMX.encodeEntities(required)}" for="${MMX.encodeEntities(attribute_id)}">${attribute.prompt}</label>
 				<div class="mmx-featured-product__product-attribute-select mmx-form-select">
 					<select id="${MMX.encodeEntities(attribute_id)}" class="mmx-featured-product__product-attribute-select__dropdown mmx-form-select__dropdown" data-attribute="${MMX.encodeEntities(attribute.code)}" name="Product_Attributes[${MMX.encodeEntities(index)}]:value" ${required}>
 						${this.#renderProductContentAttributeSelectOneOption()}
@@ -1026,7 +1026,7 @@ class MMX_FeaturedProduct extends MMX_Element {
 		return /*html*/`
 			${this.renderProductContentAttributeCommon(attribute, index, template)}
 			<div part="product-attribute" class="mmx-featured-product__product-attribute"${this.#buildAttributeStyleAttr(attribute)}>
-				<label class="mmx-featured-product__product-attribute-label ${MMX.encodeEntities(required)}" for="${MMX.encodeEntities(attribute_id)}" title="${MMX.encodeEntities(attribute.prompt)}">${attribute.prompt}:&nbsp;<span data-hook="attribute-swatch-name--${MMX.encodeEntities(attribute.id)}"></span></label>
+				<label class="mmx-featured-product__product-attribute-label ${MMX.encodeEntities(required)}" for="${MMX.encodeEntities(attribute_id)}">${attribute.prompt}:&nbsp;<span data-hook="attribute-swatch-name--${MMX.encodeEntities(attribute.id)}"></span></label>
 				<div class="mmx-featured-product__product-attribute-select mmx-featured-product__product-attribute-select__swatch">
 					<select class="mmx-featured-product__product-attribute-select__dropdown" aria-labelledby="${MMX.encodeEntities(attribute_id)}" data-attribute="${MMX.encodeEntities(attribute.code)}" data-hook="attribute-swatch-select--${MMX.encodeEntities(attribute.id)}" name="Product_Attributes[${MMX.encodeEntities(index)}]:value">
 						${this.#renderProductContentAttributeSelectOneOption()}
@@ -1674,8 +1674,8 @@ class MMX_FeaturedProduct extends MMX_Element {
 			'data-image-position': this.data?.layout?.image_position?.value,
 			'data-image-type': this.data?.advanced?.product?.image_type?.value,
 			'data-image-fit': this.data?.advanced?.product?.image_fit?.value,
-			'data-multiple-images': this.data?.advanced?.product?.multiple_images?.value,
-			'data-discount': this.data?.advanced?.product?.discount?.value,
+			'data-multiple-images': MMX.isTruthy(this.data?.advanced?.product?.multiple_images?.value),
+			'data-discount': MMX.isTruthy(this.data?.advanced?.product?.discount?.value),
 			'data-show-product-sku': this.data?.advanced?.product?.sku?.value,
 			'data-show-product-code': this.data?.advanced?.product?.code?.value,
 			'data-product-name-theme': this.data?.text?.product_name?.typography_theme?.theme_available,
@@ -1731,7 +1731,7 @@ class MMX_FeaturedProduct extends MMX_Element {
 			'data-product-code': this.data?.product?.product?.product_code // this should always be last so that loadProduct() is called once the previous attribute-values/props are set
 		});
 	}
-}
+};
 
 if (!customElements.get('mmx-featured-product')) {
 	customElements.define('mmx-featured-product', MMX_FeaturedProduct);

@@ -1,7 +1,7 @@
 /**
  * MMX / HERO SLIDER
  */
-class MMX_HeroSlider extends MMX_Element {
+window.MMX_HeroSlider ??= class MMX_HeroSlider extends MMX_Element {
 	#current_slide;
 	#resize_observer;
 	#auto_image_height;
@@ -930,7 +930,7 @@ class MMX_HeroSlider extends MMX_Element {
 		const slide = MMX.closestElement('[slot="hero_slide"]', element);
 		this.moveToSlideElement(slide);
 	}
-}
+};
 
 if (!customElements.get('mmx-hero-slider')) {
 	customElements.define('mmx-hero-slider', MMX_HeroSlider);

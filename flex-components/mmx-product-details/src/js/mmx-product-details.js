@@ -2,7 +2,7 @@
  * MMX / PRODUCT DETAILS
  */
 
-class MMX_ProductDetails extends MMX_Element {
+window.MMX_ProductDetails ??= class MMX_ProductDetails extends MMX_Element {
 
 	static get props() {
 		return {
@@ -23,7 +23,7 @@ class MMX_ProductDetails extends MMX_Element {
 		};
 	}
 
-	styleResourceCodes = ['mmx-accordion', 'mmx-base', 'mmx-text', 'mmx-forms', 'mmx-product-details', 'mmx-tabs'];
+	styleResourceCodes = ['mmx-base', 'mmx-forms', 'mmx-accordion', 'mmx-tabs', 'mmx-text', 'mmx-product-details'];
 	renderUniquely = true;
 	lifecycleReady = false;
 
@@ -2857,7 +2857,7 @@ class MMX_ProductDetails extends MMX_Element {
 
 		return variant.join(', ');
 	}
-}
+};
 
 if (!customElements.get('mmx-product-details')) {
 	customElements.define('mmx-product-details', MMX_ProductDetails);
@@ -2867,7 +2867,7 @@ if (!customElements.get('mmx-product-details')) {
  * MMX / PRODUCT MACHINE
  */
 
-class MMX_ProductMachine extends MMX_FeaturedProduct {
+window.MMX_ProductMachine ??= class MMX_ProductMachine extends MMX_FeaturedProduct {
 	constructor() {
 		super();
 	}
@@ -2896,7 +2896,7 @@ class MMX_ProductMachine extends MMX_FeaturedProduct {
 			};
 		});
 	}
-}
+};
 
 if (!customElements.get('mmx-product-machine')) {
 	customElements.define('mmx-product-machine', MMX_ProductMachine);

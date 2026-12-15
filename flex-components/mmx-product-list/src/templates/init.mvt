@@ -1,22 +1,3 @@
-<mvt:comment>mmx-base</mvt:comment>
-<mvt:item name="head" param="css:mmx-base" />
-<mvt:item name="head" param="js:mmx-base" />
-
-<template class="mmx-resources">
-	<mvt:comment>mmx libraries</mvt:comment>
-	<mvt:item name="head" param="css:mmx-text" />
-	<mvt:item name="head" param="css:mmx-button" />
-	<mvt:item name="head" param="css:mmx-messages" />
-	<mvt:item name="head" param="css:mmx-product-list" />
-	<mvt:item name="head" param="css:mmx-card" />
-	<mvt:item name="head" param="css:mmx-rating" />
-	<mvt:item name="head" param="css:mmx-dialog" />
-	<mvt:item name="head" param="css:mmx-hero" />
-	<mvt:item name="head" param="css:mmx-hero-slider" />
-	<mvt:item name="head" param="css:mmx-featured-product" />
-	<mvt:item name="head" param="css:mmx-wishlist" />
-</template>
-
 <mvt:do file="g.Module_Feature_TUI_MGR" name="l.null" value="TemplateManager_Render_JSON_Variables( l.settings )" />
 <mvt:do file="g.Module_Feature_TUI_MGR" name="l.null" value="TemplateManager_Render_Clientside( l.settings, 'MivaEvents.js' )" />
 <mvt:do file="g.Module_Feature_TUI_MGR" name="l.null" value="TemplateManager_Render_Clientside( l.settings, 'ajax.js' )" />
@@ -37,28 +18,3 @@
 		}
 	</script>
 </mvt:if>
-
-<mvt:comment>mmx libraries</mvt:comment>
-<mvt:item name="head" param="js:mmx-text" />
-<mvt:item name="head" param="js:mmx-button" />
-<mvt:item name="head" param="js:mmx-icons" />
-<mvt:item name="head" param="js:mmx-messages" />
-<mvt:item name="head" param="css:mmx-forms" />
-<mvt:item name="head" param="js:mmx-forms" />
-<mvt:item name="head" param="js:mmx-rating" />
-<mvt:item name="head" param="js:mmx-product-list" />
-<mvt:item name="head" param="js:mmx-card" />
-<mvt:item name="head" param="css:mmx-accordion" />
-<mvt:item name="head" param="js:mmx-accordion" />
-<mvt:item name="head" param="js:mmx-dialog" />
-<mvt:item name="head" param="js:mmx-hero" />
-<mvt:item name="head" param="js:mmx-hero-slider" />
-<mvt:item name="head" param="js:mmx-category-carousel" />
-<mvt:item name="head" param="js:mmx-featured-product" />
-<mvt:item name="head" param="js:mmx-wishlist" />
-
-<mvt:comment>Theme Editor stylesheet</mvt:comment>
-<mvt:item name="head" param="css:mm-theme-styles" />
-
-<mvt:comment>mmx-customizations</mvt:comment>
-<mvt:item name="head" param="css:mmx-customizations" />

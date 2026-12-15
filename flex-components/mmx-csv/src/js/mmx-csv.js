@@ -2,7 +2,7 @@
  * MMX / CSV
  */
 
-class MMX_CSVParser {
+window.MMX_CSVParser ??= class MMX_CSVParser {
 	#csv;
 	#delimiter;
 	#enclosure;
@@ -181,6 +181,4 @@ class MMX_CSVParser {
 			this.#finishRecord();
 		}
 	}
-}
-
-window.MMX_CSVParser = MMX_CSVParser;
+};

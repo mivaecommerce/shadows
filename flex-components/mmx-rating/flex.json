@@ -2,7 +2,7 @@
 	"code": "mmx-rating",
 	"name": "MMX Rating",
 	"type": "library",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-rating",
 	"scripts": [
@@ -16,7 +16,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-umCW6MlGPDZNwF3rprCtKW9GVaNl17RiPO3lNyRr0PI= sha384-Ch9Wdpj+BuL6W7xB3untpH/mNch2iWrloj5lb98m9ieNqU8rxkYYSDFHqCN0K0Xd sha512-lJwW7oZ2JR4MODYVU9T9o3mldTH6K39wMgVad94Uxvly8GaoEAPXHTKw9SxcwP1tZvVCTcrUbgcZCjUIrUgsVA=="
+					"value": "sha256-bfHwZyBJJtsZutCY5XfjXaU03s4GxcaQBV5ft+Bj5R8= sha384-lD7ywXh9MoU7Xj7C2tt7jtot/1F48/cepbznDYdsoUbHRhix2AuMESSVhapbbv3U sha512-pgboQ//moG1qPjtbzIGeTL+qx5dDn6BmFDbuYtelTu8xZBRJHtrhMyqJWO2IVT81XpPml2EqXeUrttr/cziyYg=="
 				},
 				{
 					"name": "crossorigin",
@@ -58,12 +58,13 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01",
-		"mmx-button": "=26.03.01",
-		"mmx-dialog": "=26.03.01",
-		"mmx-forms": "=26.03.01",
-		"mmx-icons": "=26.03.01",
-		"mmx-messages": "=26.03.01",
-		"mmx-text": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02",
+		"mmx-button": "=26.03.02",
+		"mmx-dialog": "=26.03.02",
+		"mmx-forms": "=26.03.02",
+		"mmx-icons": "=26.03.02",
+		"mmx-messages": "=26.03.02",
+		"mmx-text": "=26.03.02"
 	}
 }

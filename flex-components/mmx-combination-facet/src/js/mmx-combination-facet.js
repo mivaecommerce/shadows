@@ -1,4 +1,4 @@
-class MMX_CombinationFacet extends MMX_Element {
+window.MMX_CombinationFacet ??= class MMX_CombinationFacet extends MMX_Element {
 	static get props() {
 		return {
 			'auto-submit': {
@@ -85,8 +85,7 @@ class MMX_CombinationFacet extends MMX_Element {
 				default: ''
 			},
 			'reset-text': {
-				allowAny: true,
-				default: 'Reset'
+				allowAny: true
 			},
 			'reset-style': {
 				allowAny: true,
@@ -106,8 +105,7 @@ class MMX_CombinationFacet extends MMX_Element {
 				default: ''
 			},
 			'submit-text': {
-				allowAny: true,
-				default: 'Submit'
+				allowAny: true
 			},
 			'submit-style': {
 				allowAny: true,
@@ -143,16 +141,13 @@ class MMX_CombinationFacet extends MMX_Element {
 				default: ''
 			},
 			'application-add-text': {
-				allowAny: true,
-				default: 'Add New'
+				allowAny: true
 			},
 			'application-dialog-add-heading': {
-				allowAny: true,
-				default: 'Add'
+				allowAny: true
 			},
 			'application-dialog-add-button-text': {
-				allowAny: true,
-				default: 'Add'
+				allowAny: true
 			},
 			'application-dialog-add-button-style': {
 				allowAny: true,
@@ -176,12 +171,10 @@ class MMX_CombinationFacet extends MMX_Element {
 				default: 'full'
 			},
 			'application-dialog-edit-heading': {
-				allowAny: true,
-				default: 'Edit'
+				allowAny: true
 			},
 			'application-dialog-edit-button-text': {
-				allowAny: true,
-				default: 'Save'
+				allowAny: true
 			},
 			'application-dialog-edit-button-style': {
 				allowAny: true,
@@ -216,7 +209,7 @@ class MMX_CombinationFacet extends MMX_Element {
 		};
 	}
 
-	styleResourceCodes = ['mmx-base', 'mmx-button', 'mmx-text', 'mmx-icons', 'mmx-forms', 'mmx-combination-facet'];
+	styleResourceCodes = ['mmx-base', 'mmx-forms', 'mmx-text', 'mmx-button', 'mmx-icons', 'mmx-combination-facet'];
 	renderUniquely = true;
 
 	#facet;
@@ -355,7 +348,7 @@ class MMX_CombinationFacet extends MMX_Element {
 
 	onDataChange() {
 		MMX.setElementAttributes(this, {
-			'data-auto-submit': this.data?.advanced?.auto_submit?.value,
+			'data-auto-submit': MMX.isTruthy(this.data?.advanced?.auto_submit?.value),
 			'data-content-theme': this.data?.advanced?.content_theme?.value,
 			'data-controls-background-color': this.data?.controls?.background_color?.value,
 			'data-controls-border-radius': this.data?.controls?.border_radius?.value,
@@ -571,7 +564,7 @@ class MMX_CombinationFacet extends MMX_Element {
 	#renderApplicationSelectText() {
 		let text;
 
-		if (this.#currentApplication)	text = this.#currentApplication.name.length ? this.#currentApplication.name : this.#currentApplication.fields.join(' ');
+		if (this.#currentApplication)	text = !MMX.valueIsEmpty(this.#currentApplication?.name) ? this.#currentApplication.name : this.#currentApplication.fields.join(' ');
 		else							text = this.getPropValue('application-label-unapplied');
 
 		return /*html*/`
@@ -622,7 +615,7 @@ class MMX_CombinationFacet extends MMX_Element {
 
 		return this.#applications.reduce((i, application) => {
 			const checked = this.#currentApplication?.id === application.id ? 'checked' : '';
-			const name = application.name.length ? application.name : application.fields.join(' ');
+			const name = !MMX.valueIsEmpty(application?.name) ? application.name : application.fields.join(' ');
 
 			options += /*html*/`
 				<div
@@ -954,7 +947,7 @@ class MMX_CombinationFacet extends MMX_Element {
 			return 'load-failure';
 		}
 
-		if (!this.#facet.code?.length) {
+		if (MMX.valueIsEmpty(this.#facet.code)) {
 			return 'not-found';
 		}
 
@@ -1074,7 +1067,7 @@ class MMX_CombinationFacet extends MMX_Element {
 		this.#currentApplication = application;
 
 		if (label) {
-			if (application)	text = application.name.length ? application.name : application.fields.join(' ');
+			if (application)	text = !MMX.valueIsEmpty(application?.name) ? application.name : application.fields.join(' ');
 			else				text = this.getPropValue('application-label-unapplied');
 
 			label.textContent = text;
@@ -1558,13 +1551,13 @@ class MMX_CombinationFacet extends MMX_Element {
 			}
 		}
 	}
-}
+};
 
 if (!customElements.get('mmx-combination-facet')) {
 	customElements.define('mmx-combination-facet', MMX_CombinationFacet);
 }
 
-class MMX_CombinationFacetFields extends MMX_Element {
+window.MMX_CombinationFacetFields ??= class MMX_CombinationFacetFields extends MMX_Element {
 	static get props() {
 		return {
 			'auto-submit': {
@@ -1812,7 +1805,7 @@ class MMX_CombinationFacetFields extends MMX_Element {
 	// Callbacks
 
 	onFacetSelectionComplete() { ; }
-}
+};
 
 if (!customElements.get('mmx-combination-facet-fields')) {
 	customElements.define('mmx-combination-facet-fields', MMX_CombinationFacetFields);

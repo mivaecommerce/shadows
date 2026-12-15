@@ -2,11 +2,11 @@
 	"code": "mmx-combination-facet",
 	"name": "Combination Facet",
 	"type": "component",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-combination-facet",
 	"category": "combination-facet",
-	"output_minimal_json": false,
+	"output_minimal_json": true,
 	"description": "## Combination Facet\nA powerful filtering tool that allows users to refine searches by selecting multiple related attributes, such as year, make, and model for vehicles or parts. Ideal for complex product searches, this component helps customers quickly narrow down results to find the exact item that matches their needs.",
 	"preview_component_selector": "[data-page-code=\"%page_code%\"][data-flex-component=\"%component_code%\"][data-flex-item=\"%element_code%\"]",
 	"sample_data_types": "",
@@ -1272,16 +1272,7 @@
 								"pseudoclasses": [
 									"normal"
 								],
-								"type": "select",
-								"visibility_conditions": {
-									"normal": {
-										"typography_theme": {
-											"theme_mode": [
-												0
-											]
-										}
-									}
-								}
+								"type": "select"
 							}
 						]
 					},
@@ -2001,7 +1992,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-f0UHc9bqfjpTeYAG8Y+QLpL6sYifgnbLwWN2rBB0Z7U= sha384-hcTfXuHQH43YJnqVPRz1NMEMu+Vee5njug46y6wOvCX1AghdsBNA+wcQEsThwU3R sha512-Zh6qDQ6b37Cxm4gNH4bdnXSblwYg0TNSAVy+W89m8lBKCR/JE8nGz2b7V4VW3qMdN288inIAkdyjBSKlKwXA7Q=="
+					"value": "sha256-HfBcaSbzmZ4xdkmyaFNOJ/g9m6VElte0gaUWFzWKGxY= sha384-8YPBQKGVX94ToVSbZWhFbPcZYWYQllq5s/A2PpGhs8lS85xnmU6eHJIw/Pu26XuZ sha512-dos66eu5T9wh3x2c2Phm1/pIPaRtIU28nMBYjIZhnsTfuBI+vhY+kQe416i2kz7BGBDyYZQMhuyJTESmf6r2Yg=="
 				},
 				{
 					"name": "crossorigin",
@@ -2043,11 +2034,12 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01",
-		"mmx-button": "=26.03.01",
-		"mmx-forms": "=26.03.01",
-		"mmx-hero": "=26.03.01",
-		"mmx-icons": "=26.03.01",
-		"mmx-text": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02",
+		"mmx-button": "=26.03.02",
+		"mmx-forms": "=26.03.02",
+		"mmx-hero": "=26.03.02",
+		"mmx-icons": "=26.03.02",
+		"mmx-text": "=26.03.02"
 	}
 }

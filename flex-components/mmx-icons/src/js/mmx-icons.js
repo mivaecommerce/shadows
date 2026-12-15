@@ -2,7 +2,7 @@
  * MMX / ICON
  */
 
-class MMX_Icon extends MMX_Element {
+window.MMX_Icon ??= class MMX_Icon extends MMX_Element {
 
 	static get props() {
 		const iconsNames = Object.keys(this.icons);
@@ -160,7 +160,7 @@ class MMX_Icon extends MMX_Element {
 
 		return color;
 	}
-}
+};
 
 if (!customElements.get('mmx-icon')){
 	customElements.define('mmx-icon', MMX_Icon);

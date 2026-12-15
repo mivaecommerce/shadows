@@ -1,0 +1,10 @@
+{
+    "code": "mmx-bundle",
+    "linked_js_resources": [
+        "mmx-bundle"
+    ],
+    "linked_css_resources": [
+        "mmx-bundle-light",
+        "mmx-bundle"
+    ]
+}

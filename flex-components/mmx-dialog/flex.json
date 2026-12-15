@@ -2,7 +2,7 @@
 	"code": "mmx-dialog",
 	"name": "MMX Dialog",
 	"type": "library",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-dialog",
 	"scripts": [
@@ -16,7 +16,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-pHddq0+JvVQ6HQgerd1WP+2IZW0UyYyLfJ9rAcoVm3c= sha384-v8f4ETRwAv6ML6s4q5+4oZRSHjiaZLzXfaMkj9fP4VNsisEDOhEQYQaLsylcvTzH sha512-qFwvVJaNHxoeIQXn3umHx5tbVlcsYCY3VF3P+x5RaSMXnxKbxbElZO4gHeU8YG+1PYZ1vrJQ90AYpfBvFLwa/A=="
+					"value": "sha256-7uKJ3jiQYzW/nFVy1cCqh45uTRxTnydf/lLPtbnvK6o= sha384-AJQ0BmXDEKwZPR/ZE5jMtnztfYJZxSd3Vfk0n8xipYj8NZrvl4drGV6iohFD80qx sha512-73C5Av3yOC4mzfMS1MXIcVZnB6epkY+kQrNQImErHVHtoVZxJ8g98uF0cIFJS4wqRDmILGfrOFieAELlVxsv3g=="
 				},
 				{
 					"name": "crossorigin",
@@ -58,6 +58,7 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02"
 	}
 }

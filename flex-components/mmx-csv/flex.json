@@ -2,7 +2,7 @@
 	"code": "mmx-csv",
 	"name": "MMX CSV",
 	"type": "library",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-csv",
 	"scripts": [
@@ -16,7 +16,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-1+jmC5jDetmv8+0yACMwRGSaN3uaBJQLYBCB2hyOHNU= sha384-fORvVVhpOA/j+Jainwe50qeEAQbYxlU/VxLHxmNi8d5W3VINctdjX2WlcwjRrOb0 sha512-fFEEp3/BMM1uvGZ/k88q3Y02NOxclMZSmrqQHWgWUS89fwSA5ItWMf+ZOVRAtOY3mZa18AJo4cG7Fo7/hgcrtw=="
+					"value": "sha256-zNN2ZoL/bcB9SncmuduAsxQEtjUMAov0sTORyylIqmQ= sha384-DEA13Z+EkGU90QRQw+tXAL1JNp4WhYWo95KcnbTFliLhTbym9lVQZ1yvUX4t9q0u sha512-gAyEXqQM2BQLwTtmV77VX3QQHqI6EW2XjTkCHBe1eu6u2udVze4o3GdWee9ISKqOFNVvCUnx6o3eQ/J56tymIQ=="
 				},
 				{
 					"name": "crossorigin",
@@ -24,5 +24,8 @@
 				}
 			]
 		}
-	]
+	],
+	"depends": {
+		"mmx-bundle": "=26.03.02"
+	}
 }

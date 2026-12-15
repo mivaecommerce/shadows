@@ -1,10 +1,12 @@
-<mvt:assign name="l.settings:instance:fallback_product_image" value="'graphics/' $ padl( g.Store:id, 8, '0' ) $ '/catalog-fallback-image__335x335.jpg'" />
+<mvt:assign name="l.instance_data:fallback_product_image" value="'graphics/' $ padl( g.Store:id, 8, '0' ) $ '/catalog-fallback-image__335x335.jpg'" />
 <mvt:assign name="l.settings:instance:heading:heading_text:value" value="glosub( l.settings:instance:heading:heading_text:value, '%search%', g.Search )" />
-
+<mvt:assign name="l.instance_data:heading:heading_text:value" value="l.settings:instance:heading:heading_text:value" />
 <mvt:comment>Pass Server Data</mvt:comment>
-<mvt:assign name="l.settings:instance:server:search" value="g.Search" />
+<mvt:assign name="l.instance_data:server:search" value="g.Search" />
 
 <mvt:comment>Determine Automatic Category</mvt:comment>
+<mvt:assign name="l.category_code" value="l.settings:instance:list:products:category:category_code" />
+<mvt:assign name="l.category_name" value="l.settings:instance:list:products:category:category:name" />
 <mvt:if expr="
 	l.settings:instance:list:products:product_set:value EQ 'auto' OR
 	(
@@ -12,11 +14,13 @@
 		l.settings:instance:list:products:category_source:value EQ 'auto'
 	)
 ">
-	<mvt:assign name="l.settings:instance:list:products:category:category_code" value="l.settings:category:code" />
-	<mvt:assign name="l.settings:instance:list:products:category:category" value="l.settings:category" />
+	<mvt:assign name="l.category_code" value="l.settings:category:code" />
+	<mvt:assign name="l.category_name" value="l.settings:category:name" />
+	<mvt:assign name="l.instance_data:list:products:category:category_code" value="l.settings:category:code" />
+	<mvt:assign name="l.instance_data:list:products:category:category" value="l.settings:category" />
 </mvt:if>
 
-<mvt:comment>Determine Automatic Product</mvt:comment>
+<mvt:comment>Determine Automatic Product (read back through l.product_code: reading a missing l.instance_data member creates it as '', which the server data island would then send over the instance value)</mvt:comment>
 <mvt:if expr="
 	l.settings:instance:list:products:product_set:value EQ 'auto' OR
 	(
@@ -24,18 +28,19 @@
 		l.settings:instance:list:products:related_source:value EQ 'auto'
 	)
 ">
-	<mvt:assign name="l.settings:instance:list:products:product:product_code" value="l.settings:product:code" />
-	<mvt:assign name="l.settings:instance:list:products:product:product" value="l.settings:product" />
+	<mvt:assign name="l.product_code" value="l.settings:product:code" />
+	<mvt:assign name="l.instance_data:list:products:product:product_code" value="l.settings:product:code" />
+	<mvt:assign name="l.instance_data:list:products:product:product" value="l.settings:product" />
 </mvt:if>
 
 <mvt:comment>Determine Showcase Context</mvt:comment>
 <mvt:if expr="l.settings:instance:list:products:product_set:value EQ 'merchandising'">
 	<mvt:if expr="l.settings:instance:list:products:showcase:context:product_id">
-		<mvt:assign name="l.settings:instance:list:products:showcase:context:product" value="l.settings:product" />
+		<mvt:assign name="l.instance_data:list:products:showcase:context:product" value="l.settings:product" />
 	</mvt:if>
 
 	<mvt:if expr="l.settings:instance:list:products:showcase:context:category_id">
-		<mvt:assign name="l.settings:instance:list:products:showcase:context:category" value="l.settings:category" />
+		<mvt:assign name="l.instance_data:list:products:showcase:context:category" value="l.settings:category" />
 	</mvt:if>
 </mvt:if>
 
@@ -47,11 +52,11 @@
 	l.settings:instance:list:products:product_set:value EQ 'category' OR
 	(
 		l.settings:instance:list:products:product_set:value EQ 'auto' AND
-		ISNULL l.settings:instance:list:products:product:product_code AND
-		NOT ISNULL l.settings:instance:list:products:category:category_code
+		ISNULL l.product_code AND
+		NOT ISNULL l.category_code
 	)
 ">
-	<mvt:assign name="l.settings:content_params:category" value="l.settings:instance:list:products:category:category_code" />
+	<mvt:assign name="l.settings:content_params:category" value="l.category_code" />
 <mvt:else>
 	<mvt:assign name="l.settings:content_params:search_term" value="g.Search" />
 </mvt:if>
@@ -67,7 +72,7 @@
 
 <mvt:comment>Determine if customer is logged in or not</mvt:comment>
 <mvt:if expr="l.settings:instance:card:add_to_wishlist:settings:enabled">
-	<mvt:assign name="l.settings:instance:card:add_to_wishlist:needs_login" value="g.Basket:cust_id EQ 0" />
+	<mvt:assign name="l.instance_data:card:add_to_wishlist:needs_login" value="g.Basket:cust_id EQ 0" />
 </mvt:if>
 
 <mvt:comment>Initial Display</mvt:comment>
@@ -90,8 +95,8 @@
 	<mvt:if expr="l.settings:instance:heading:settings:enabled AND NOT ISNULL l.settings:instance:heading:heading_text:value">
 		<mvt:assign name="l.settings:structured_data:list_name" value="miva_html_strip( l.settings:instance:heading:heading_text:value, '' )" />
 	<mvt:elseif expr="l.settings:instance:list:products:product_set:value EQ 'category' OR
-					  ( l.settings:instance:list:products:product_set:value EQ 'auto' AND ISNULL l.settings:instance:list:products:product:product_code )">
-		<mvt:assign name="l.settings:structured_data:list_name" value="l.settings:instance:list:products:category:category:name" />
+					  ( l.settings:instance:list:products:product_set:value EQ 'auto' AND ISNULL l.product_code )">
+		<mvt:assign name="l.settings:structured_data:list_name" value="l.category_name" />
 	</mvt:if>
 
 	<mvt:capture variable="l.structured_data_json"><mvt:do file="g.Module_Feature_TUI_MGR" name="l.null" value="TemplateManager_Fragment_Render( l.settings, l.settings:instance:advanced:structured_data:fragment:value, l.null )" /></mvt:capture>
@@ -119,7 +124,12 @@
 >
 	<mvt:comment>Init Script</mvt:comment>
 	<script type="application/json">
-		<mvt:eval expr="miva_json_encode( l.settings:instance, '' )" />
+		&mvt:instance:json;
+	</script>
+
+	<mvt:comment>Server Data</mvt:comment>
+	<script type="application/json">
+		<mvt:eval expr="miva_json_encode( l.instance_data, '' )" />
 	</script>
 
 	<mvt:comment>Structured Data</mvt:comment>
@@ -165,76 +175,10 @@
 		</div>
 	</mvt:if>
 
-	<mvt:capture variable="l.theme_stylesheet"><mvt:miva output="off" />
-		<mvt:comment> Theme Badges </mvt:comment>
-		<mvt:if expr="NOT ISNULL l.settings:instance:advanced:message_badges:error_badge:stylesheet">
-			<mvt:eval expr="l.settings:instance:advanced:message_badges:error_badge:stylesheet" />
-		</mvt:if>
-		<mvt:if expr="NOT ISNULL l.settings:instance:advanced:empty_results_message:textsettings:fields:normal:badge_theme:stylesheet">
-			<mvt:eval expr="l.settings:instance:advanced:empty_results_message:textsettings:fields:normal:badge_theme:stylesheet" />
-		</mvt:if>
-
-		<mvt:if expr="NOT ISNULL l.settings:instance:list:facets:title:textsettings:fields:normal:typography_theme:stylesheet">
-			<mvt:eval expr="l.settings:instance:list:facets:title:textsettings:fields:normal:typography_theme:stylesheet" />
-		</mvt:if>
-		<mvt:if expr="NOT ISNULL l.settings:instance:list:facets:facet_styles:typography_theme:stylesheet">
-			<mvt:eval expr="l.settings:instance:list:facets:facet_styles:typography_theme:stylesheet" />
-		</mvt:if>
-
-		<mvt:foreach iterator="detail" array="instance:card:details:children">
-			<mvt:if expr="l.settings:detail:type:value EQ 'button__view-product'	OR
-						  l.settings:detail:type:value EQ 'button__add-to-cart'		OR
-						  l.settings:detail:type:value EQ 'button__add-to-wishlist'">
-				<mvt:if expr="NOT ISNULL l.settings:detail:button:text:textsettings:fields:normal:button_theme:stylesheet">
-					<mvt:eval expr="l.settings:detail:button:text:textsettings:fields:normal:button_theme:stylesheet" />
-				</mvt:if>
-			<mvt:elseif expr="l.settings:detail:type:value EQ 'price'">
-				<mvt:if expr="NOT ISNULL l.settings:detail:price_text_styles:displayed:typography_theme:stylesheet">
-					<mvt:eval expr="l.settings:detail:price_text_styles:displayed:typography_theme:stylesheet" />
-				</mvt:if>
-				<mvt:if expr="NOT ISNULL l.settings:detail:price_text_styles:additional:typography_theme:stylesheet">
-					<mvt:eval expr="l.settings:detail:price_text_styles:additional:typography_theme:stylesheet" />
-				</mvt:if>
-			<mvt:elseif expr="l.settings:detail:type:value EQ 'name'			OR
-							  l.settings:detail:type:value EQ 'code'			OR
-							  l.settings:detail:type:value EQ 'sku'				OR
-							  l.settings:detail:type:value EQ 'descrip'			OR
-							  l.settings:detail:type:value EQ 'weight'			OR
-							  l.settings:detail:type:value EQ 'customfield'		OR
-							  l.settings:detail:type:value EQ 'fragment'		OR
-							  l.settings:detail:type:value EQ 'inv_short'		OR
-							  l.settings:detail:type:value EQ 'inv_long'		OR
-							  l.settings:detail:type:value EQ 'inv_available'	OR
-							  l.settings:detail:type:value EQ 'quantity'		OR
-							  l.settings:detail:type:value EQ 'discounts'">
-				<mvt:if expr="NOT ISNULL l.settings:detail:text_styles:typography_theme:stylesheet">
-					<mvt:eval expr="l.settings:detail:text_styles:typography_theme:stylesheet" />
-				</mvt:if>
-			</mvt:if>
-		</mvt:foreach>
-
-		<mvt:if expr="l.settings:instance:card:flags:settings:enabled">
-			<mvt:foreach iterator="flag" array="instance:card:flags:list:children">
-				<mvt:if expr="l.settings:flag:type:value EQ 'inv_short'">
-					<mvt:if expr="NOT ISNULL l.settings:flag:badge_in:stylesheet">
-						<mvt:eval expr="l.settings:flag:badge_in:stylesheet" />
-					</mvt:if>
-					<mvt:if expr="NOT ISNULL l.settings:flag:badge_low:stylesheet">
-						<mvt:eval expr="l.settings:flag:badge_low:stylesheet" />
-					</mvt:if>
-					<mvt:if expr="NOT ISNULL l.settings:flag:badge_out:stylesheet">
-						<mvt:eval expr="l.settings:flag:badge_out:stylesheet" />
-					</mvt:if>
-				<mvt:elseif expr="NOT ISNULL l.settings:flag:badge:stylesheet">
-					<mvt:eval expr="l.settings:flag:badge:stylesheet" />
-				</mvt:if>
-			</mvt:foreach>
-		</mvt:if>
-	<mvt:miva output="on" compresswhitespace="on" /></mvt:capture>
-
-	<mvt:if expr="NOT ISNULL l.theme_stylesheet">
+	<mvt:comment>Theme Stylesheet</mvt:comment>
+	<mvt:if expr="NOT ISNULL l.settings:instance:all_theme_stylesheets">
 		<template data-theme-stylesheet>
-			<mvt:eval expr="l.theme_stylesheet" />
+			&mvt:instance:all_theme_stylesheets;
 		</template>
 	</mvt:if>
 </mmx-product-list>

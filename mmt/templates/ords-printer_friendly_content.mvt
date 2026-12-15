@@ -113,7 +113,7 @@
 								</span>
 								<div class="o-layout__item u-width-8">
 									<p>
-										<span class="mm-theme-button-primary-navigation mm-theme-button-primary-navigation__medium">&mvt:group:name;</span>
+										<span class="mm-theme-button-primary-navigation mm-theme-button-primary-navigation__medium u-overflow-wrap-anywhere">&mvt:group:name;</span>
 									</p>
 									<p class="mm-theme-typography-paragraph-extra-small">
 										<mvt:foreach iterator="option" array="group:options">

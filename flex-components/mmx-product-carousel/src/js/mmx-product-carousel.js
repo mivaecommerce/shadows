@@ -1,7 +1,7 @@
 /**
  * MMX / PRODUCT CAROUSEL
  */
-class MMX_ProductCarousel extends MMX_Element {
+window.MMX_ProductCarousel ??= class MMX_ProductCarousel extends MMX_Element {
 
 	static get props() {
 		let props = MMX.assign(MMX_ProductCarousel.carouselProps, MMX_HeroSlider.props);
@@ -169,7 +169,7 @@ class MMX_ProductCarousel extends MMX_Element {
 			'data-sort-by': MMX.concatenateSortBy(this.data?.products?.sort?.value, this.data?.products?.sort_customfield?.value),
 			'data-size': this.data?.products?.image_size?.value,
 			'data-image-fit': this.data?.products?.image_fit?.value,
-			'data-show-empty-results': this.data?.advanced?.settings?.show_empty_results?.value
+			'data-show-empty-results': MMX.isTruthy(this.data?.advanced?.settings?.show_empty_results?.value)
 		});
 
 		this.#loadProducts();
@@ -716,7 +716,7 @@ class MMX_ProductCarousel extends MMX_Element {
 	revealElement(element) {
 		this.slider()?.revealElement(element);
 	}
-}
+};
 
 if (!customElements.get('mmx-product-carousel')) {
 	customElements.define('mmx-product-carousel', MMX_ProductCarousel);

@@ -2,7 +2,7 @@
 	"code": "mmx-wishlist",
 	"name": "MMX Wishlist",
 	"type": "library",
-	"version": "26.03.01",
+	"version": "26.03.02",
 	"managed": true,
 	"resourcegroup_code": "mmx-wishlist",
 	"scripts": [
@@ -16,7 +16,7 @@
 				},
 				{
 					"name": "integrity",
-					"value": "sha256-0oEJp4iwR3iSc+FYq9KA3Kk0FRp7NyiPOOyIQmMq7+Q= sha384-Z8kg+hu/WTJ/65EzPdwXjfS+8St9qUCoiBukES/+26BBm3fD83ic/A0EClSXM4Mn sha512-xO1p8cWZ3+V54hyaTZ8xq/XJPjMBMqNuhwotNJYzY+JlFTxoI7iwmtP40V5vTbuZJZGBC9LycqRqM5EOncyTRA=="
+					"value": "sha256-Pu8GtVgrj+AzQtFaJT47nt8i44Lly0IIrWYPo3dKJZ0= sha384-jpKR9Q+mToqtSEisGYBJUsQI2J5RFESWgqxLMRBij9hqwi58EYD/3nib1p88vDRo sha512-Tp5Jg1tL3Fag89qr0udnd6TagAM+ciBagvflPSsRG67JksAM53A1JGuMB2PrXXf69Pe5WyLtZpAnCYalCGzYFw=="
 				},
 				{
 					"name": "crossorigin",
@@ -58,15 +58,16 @@
 		}
 	],
 	"depends": {
-		"mmx-base": "=26.03.01",
-		"mmx-button": "=26.03.01",
-		"mmx-dialog": "=26.03.01",
-		"mmx-featured-product": "=26.03.01",
-		"mmx-forms": "=26.03.01",
-		"mmx-hero": "=26.03.01",
-		"mmx-hero-slider": "=26.03.01",
-		"mmx-icons": "=26.03.01",
-		"mmx-messages": "=26.03.01",
-		"mmx-text": "=26.03.01"
+		"mmx-base": "=26.03.02",
+		"mmx-bundle": "=26.03.02",
+		"mmx-button": "=26.03.02",
+		"mmx-dialog": "=26.03.02",
+		"mmx-featured-product": "=26.03.02",
+		"mmx-forms": "=26.03.02",
+		"mmx-hero": "=26.03.02",
+		"mmx-hero-slider": "=26.03.02",
+		"mmx-icons": "=26.03.02",
+		"mmx-messages": "=26.03.02",
+		"mmx-text": "=26.03.02"
 	}
 }

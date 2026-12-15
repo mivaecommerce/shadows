@@ -1029,8 +1029,7 @@
 }
 
 .x-search-preview__item-name {
-	overflow-wrap: break-word;
-	word-break: break-word;
+	overflow-wrap: anywhere;
 }
 
 .x-search-preview__entry,
@@ -1152,6 +1151,10 @@
 .x-mini-basket__item-attributes {
 	display: block;
 	margin-bottom: 1rem;
+}
+
+.x-mini-basket__item-name {
+	overflow-wrap: anywhere;
 }
 
 .x-mini-basket__item-attributes {
